@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ПОЛДЕНЬ — кофейня в Бельцах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Literata:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <style>
+    :root {
+      --paper: #f4ecdd;
+      --paper-2: #efe3cf;
+      --ink: #241d16;
+      --muted: #6f6253;
+      --line: #c9b99f;
+      --olive: #5f6b3f;
+      --terracotta: #b35f38;
+      --font-serif: "Literata", Georgia, "Times New Roman", serif;
+      --font-sans: "Golos Text", "Segoe UI", sans-serif;
+      --pad: clamp(16px, 4vw, 32px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--paper);
+      z-index: 70;
+      pointer-events: none;
+    }
+    [hidden] { display: none !important; }
+    img, svg { max-width: 100%; }
+    p { margin: 0; }
+    a { color: inherit; }
+    ::selection { background: var(--olive); color: var(--paper); }
+    :focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+    .sheet { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+
+    .masthead { padding-top: 22px; }
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      font: 500 10px/1.4 var(--font-sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .wordmark {
+      display: block;
+      padding: 18px 0 16px;
+      text-align: center;
+      font: 600 clamp(3rem, 9vw, 7rem)/1.02 var(--font-serif);
+      letter-spacing: .02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .tagline {
+      margin-top: 2px;
+      text-align: center;
+      font: italic 400 14px/1.4 var(--font-serif);
+      color: var(--muted);
+    }
+    .masthead-nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 3px double var(--ink);
+    }
+    .masthead-nav a {
+      font: 500 11px/1 var(--font-sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .masthead-nav a:hover { color: var(--olive); }
+
+    .lead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, .7fr);
+      gap: clamp(24px, 4vw, 48px);
+      padding: clamp(32px, 5vw, 56px) 0;
+      border-bottom: 1px solid var(--ink);
+    }
+    .kicker {
+      font: 500 10px/1.4 var(--font-sans);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .lead h1 {
+      margin: 14px 0 0;
+      font: 600 clamp(2.6rem, 6vw, 5.2rem)/0.98 var(--font-serif);
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    .deck { margin-top: 18px; max-width: 46ch; color: var(--muted); font-size: 16px; text-wrap: pretty; }
+    .byline {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font: 500 10px/1.4 var(--font-sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lead-aside { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .menu-card { padding: 18px; border: 1px solid var(--ink); background: var(--paper-2); }
+    .menu-card h2 { margin: 0 0 10px; font: 600 19px/1.2 var(--font-serif); }
+    .mini-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .mini-item:last-of-type { border-bottom: 0; }
+    .mini-dots { flex: 1; min-width: 16px; border-bottom: 1px dotted var(--muted); transform: translateY(-3px); }
+    .mini-price { font-family: var(--font-serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .menu-card a {
+      display: inline-block;
+      margin-top: 12px;
+      font: 500 10px/1 var(--font-sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--olive);
+      text-decoration: none;
+      border-bottom: 1px solid var(--olive);
+      padding-bottom: 3px;
+    }
+    .aside-quote {
+      padding-left: 14px;
+      border-left: 2px solid var(--terracotta);
+      font: italic 400 17px/1.4 var(--font-serif);
+    }
+    .aside-quote cite {
+      display: block;
+      margin-top: 8px;
+      font: 500 10px/1 var(--font-sans);
+      font-style: normal;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .dateline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      border-bottom: 3px double var(--ink);
+      font: 500 10px/1.4 var(--font-sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section { padding: clamp(40px, 7vw, 72px) 0; border-bottom: 1px solid var(--ink); }
+    .section-head {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .section-head h2 { margin: 0; font: 600 clamp(2rem, 4vw, 3.4rem)/1 var(--font-serif); text-wrap: balance; }
+    .section-head p { margin-top: 10px; max-width: 56ch; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+
+    .menu-columns { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); }
+    .menu-col { min-width: 0; }
+    .menu-col h3 {
+      margin: 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      font: 600 22px/1 var(--font-serif);
+    }
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 16px;
+      font: 600 16px/1.3 var(--font-serif);
+    }
+    .menu-dots { flex: 1; min-width: 16px; border-bottom: 1px dotted var(--muted); transform: translateY(-4px); }
+    .menu-price { white-space: nowrap; font: 600 16px/1 var(--font-serif); font-variant-numeric: tabular-nums; }
+    .menu-price small { margin-left: 2px; font: 400 10px/1 var(--font-sans); letter-spacing: .08em; color: var(--muted); }
+    .menu-desc { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .menu-note {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font: italic 400 15px/1.5 var(--font-serif);
+      color: var(--muted);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(210px, .55fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+    .story-art { padding: 16px; border: 1px solid var(--ink); background: var(--paper-2); }
+    .story-art svg { display: block; width: 100%; height: auto; color: var(--ink); }
+    .story-copy h2 { margin: 10px 0 0; font: 600 clamp(1.9rem, 3.4vw, 2.9rem)/1.05 var(--font-serif); text-wrap: balance; }
+    .story-text { margin-top: 16px; columns: 2; column-gap: 28px; font-size: 14px; line-height: 1.6; }
+    .story-text p { margin: 0 0 12px; break-inside: avoid; }
+    .story-text p:first-child::first-letter {
+      float: left;
+      padding: 6px 8px 0 0;
+      font: 600 3.4em/0.8 var(--font-serif);
+      color: var(--terracotta);
+    }
+    .pullquote {
+      margin: 24px 0 0;
+      padding: 18px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      font: italic 600 clamp(1.3rem, 2.4vw, 1.9rem)/1.25 var(--font-serif);
+    }
+    .pullquote cite {
+      display: block;
+      margin-top: 8px;
+      font: 500 10px/1 var(--font-sans);
+      font-style: normal;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .story-facts { min-width: 0; font-size: 13px; color: var(--muted); }
+    .story-facts h3 {
+      margin: 0 0 8px;
+      font: 500 10px/1 var(--font-sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .story-facts p { margin-bottom: 18px; line-height: 1.6; }
+
+    .letters { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
+    .letter { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+    .letter:nth-child(even) { padding: 20px 0 20px 20px; border-left: 1px solid var(--line); }
+    .letter blockquote { margin: 0; font: italic 400 clamp(1.05rem, 1.8vw, 1.3rem)/1.35 var(--font-serif); }
+    .letter cite {
+      display: block;
+      margin-top: 10px;
+      font: 500 10px/1 var(--font-sans);
+      font-style: normal;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .booking { padding: clamp(40px, 7vw, 72px) 0; }
+    .coupon {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(24px, 4vw, 48px);
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px dashed var(--ink);
+      background: var(--paper-2);
+    }
+    .coupon h2 { margin: 10px 0 0; font: 600 clamp(2rem, 4vw, 3.2rem)/1 var(--font-serif); }
+    .coupon-copy p { margin-top: 14px; max-width: 38ch; color: var(--muted); font-size: 14px; text-wrap: pretty; }
+    .form { display: grid; gap: 14px; min-width: 0; }
+    .field { display: grid; gap: 5px; min-width: 0; }
+    .field label {
+      font: 500 10px/1 var(--font-sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 15px/1.3 var(--font-sans);
+    }
+    .field input:focus, .field select:focus { outline: none; border-bottom-color: var(--olive); box-shadow: 0 2px 0 var(--olive); }
+    .field input::placeholder { color: #9b8d7a; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border: 1px solid var(--olive);
+      background: var(--olive);
+      color: var(--paper);
+      font: 500 11px/1 var(--font-sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .btn:hover { background: var(--ink); border-color: var(--ink); }
+    .success {
+      padding: 14px;
+      border: 1px solid var(--olive);
+      background: #e7ecd6;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .form-note { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .colophon { padding: 32px 0 40px; border-top: 3px double var(--ink); }
+    .colophon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .colophon-top .mark { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1 var(--font-serif); }
+    .colophon-top p { font: italic 400 15px/1.4 var(--font-serif); color: var(--muted); }
+    .colophon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 20px; }
+    .colophon h3 {
+      margin: 0 0 6px;
+      font: 500 10px/1 var(--font-sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .colophon p, .colophon a { font-size: 13px; line-height: 1.6; color: var(--muted); text-decoration: none; }
+    .colophon a:hover { color: var(--ink); }
+    .colophon-note {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font: 500 10px/1.5 var(--font-sans);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 980px) {
+      .lead { grid-template-columns: 1fr; }
+      .story-grid { grid-template-columns: 1fr 1fr; }
+      .story-art { grid-column: 1 / -1; max-width: 420px; }
+      .section-head { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 700px) {
+      .menu-columns, .letters, .coupon, .story-grid { grid-template-columns: 1fr; }
+      .story-text { columns: 1; }
+      .letter:nth-child(odd) { padding-right: 0; }
+      .letter:nth-child(even) { padding-left: 0; border-left: 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .colophon-grid { grid-template-columns: 1fr 1fr; }
+      .colophon-grid > div:first-child { grid-column: 1 / -1; }
+      .masthead-nav { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead" id="top">
+      <div class="masthead-meta">
+        <span>Кофейня · Бельцы</span>
+        <span>Выпуск № 07 · декабрь 2026</span>
+        <span>Ежедневно 8:00–21:00</span>
+      </div>
+      <a class="wordmark" href="#top">ПОЛДЕНЬ</a>
+      <p class="tagline">Кофе, завтраки и окно на площадь</p>
+      <nav class="masthead-nav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#place">Место</a>
+        <a href="#letters">Гости</a>
+        <a href="#booking">Бронь</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="lead">
+        <div>
+          <span class="kicker">Главное</span>
+          <h1>Кофе, который не надо ждать.</h1>
+          <p class="deck">Завтраки весь день, зерно собственной обжарки и окно на площадь. Заходите на минуту — оставайтесь на час.</p>
+          <p class="byline">ул. Пушкина, 8 · Бельцы · ежедневно 8:00–21:00</p>
+        </div>
+        <aside class="lead-aside">
+          <div class="menu-card">
+            <h2>Сегодня в меню</h2>
+            <div class="mini-item"><span>Флэт уайт</span><span class="mini-dots"></span><span class="mini-price">45</span></div>
+            <div class="mini-item"><span>Сырники с инжиром</span><span class="mini-dots"></span><span class="mini-price">95</span></div>
+            <div class="mini-item"><span>Круассан</span><span class="mini-dots"></span><span class="mini-price">40</span></div>
+            <a href="#menu">Всё меню →</a>
+          </div>
+          <blockquote class="aside-quote">
+            «Сырники с инжиром — причина приходить по субботам.»
+            <cite>Игорь, 33</cite>
+          </blockquote>
+        </aside>
+      </section>
+
+      <div class="dateline" aria-hidden="true">
+        <span>№ 07</span>
+        <span>Кофе</span>
+        <span>Завтраки</span>
+        <span>Обжарка</span>
+        <span>Бельцы</span>
+        <span>Декабрь 2026</span>
+      </div>
+
+      <section class="section" id="menu">
+        <div class="section-head">
+          <span class="kicker">01 / Меню</span>
+          <div>
+            <h2>Что сегодня на столе</h2>
+            <p>Кухня работает до 20:30. Завтраки не заканчиваются: сырники, тосты и каша есть весь день.</p>
+          </div>
+        </div>
+        <div class="menu-columns">
+          <div class="menu-col">
+            <h3>Кофе</h3>
+            <div class="menu-item"><span>Флэт уайт</span><span class="menu-dots"></span><span class="menu-price">45 <small>MDL</small></span></div>
+            <p class="menu-desc">двойной эспрессо, молоко 3,2%</p>
+            <div class="menu-item"><span>Фильтр V60</span><span class="menu-dots"></span><span class="menu-price">55 <small>MDL</small></span></div>
+            <p class="menu-desc">зерно недели, альтернатива</p>
+            <div class="menu-item"><span>Капучино</span><span class="menu-dots"></span><span class="menu-price">50 <small>MDL</small></span></div>
+            <p class="menu-desc">классика, какао по желанию</p>
+          </div>
+          <div class="menu-col">
+            <h3>Кухня</h3>
+            <div class="menu-item"><span>Сырники с инжиром</span><span class="menu-dots"></span><span class="menu-price">95 <small>MDL</small></span></div>
+            <p class="menu-desc">завтрак весь день</p>
+            <div class="menu-item"><span>Авокадо-тост</span><span class="menu-dots"></span><span class="menu-price">110 <small>MDL</small></span></div>
+            <p class="menu-desc">рожок, яйцо пашот, зелень</p>
+            <div class="menu-item"><span>Круассан</span><span class="menu-dots"></span><span class="menu-price">40 <small>MDL</small></span></div>
+            <p class="menu-desc">с миндалём или пустой</p>
+          </div>
+        </div>
+        <p class="menu-note">Зерно домой — 180 MDL за 250 г. Обжарка меняется каждую неделю.</p>
+      </section>
+
+      <section class="section" id="place">
+        <div class="story-grid">
+          <div class="story-art">
+            <svg viewBox="0 0 420 320" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="30" y="20" width="360" height="240"></rect>
+              <path d="M210 20v240M30 140h360"></path>
+              <circle cx="300" cy="85" r="28"></circle>
+              <path d="M70 230h80v-40a20 20 0 0 1 20-20h20a20 20 0 0 1 20 20v40H70Z"></path>
+              <path d="M190 180h18a14 14 0 0 1 0 28h-18"></path>
+              <path d="M100 154c0-8 8-8 8-16M118 154c0-8 8-8 8-16"></path>
+              <path d="M30 280h360"></path>
+            </svg>
+          </div>
+          <div class="story-copy">
+            <span class="kicker">02 / Место</span>
+            <h2>Двенадцать мест и одно большое окно</h2>
+            <div class="story-text">
+              <p>Мы открылись в 2021 году на Пушкина, 8. Небольшой зал, длинная стойка и окно, которое летом открывается целиком. Утром здесь светлее всего в квартале.</p>
+              <p>Зерно обжариваем сами, малыми партиями. Кухня работает до 20:30, но завтраки не заканчиваются: сырники, тосты и каша есть весь день.</p>
+            </div>
+            <blockquote class="pullquote">
+              «Завтрак в 15:00? Легко.»
+              <cite>Павел, 31</cite>
+            </blockquote>
+          </div>
+          <aside class="story-facts">
+            <h3>Часы</h3>
+            <p>Ежедневно<br>8:00–21:00</p>
+            <h3>Адрес</h3>
+            <p>ул. Пушкина, 8<br>Бельцы, Молдова</p>
+            <h3>Можно</h3>
+            <p>С ноутбуком<br>Wi-Fi и розетки у окна</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="letters">
+        <div class="section-head">
+          <span class="kicker">03 / Гости</span>
+          <div>
+            <h2>Письма гостей</h2>
+            <p>Короткие заметки после завтрака. Полные отзывы — в карточке Google.</p>
+          </div>
+        </div>
+        <div class="letters">
+          <div class="letter">
+            <blockquote>«Флэт уайт здесь лучше, чем в Кишинёве. Проверял.»</blockquote>
+            <cite>Мария, 29</cite>
+          </div>
+          <div class="letter">
+            <blockquote>«Работаю с ноутбуком у окна: свет, тишина, никто не гонит.»</blockquote>
+            <cite>Анна, 26</cite>
+          </div>
+          <div class="letter">
+            <blockquote>«Сырники с инжиром — причина приходить по субботам.»</blockquote>
+            <cite>Игорь, 33</cite>
+          </div>
+          <div class="letter">
+            <blockquote>«Завтрак в 15:00? Легко.»</blockquote>
+            <cite>Павел, 31</cite>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking" id="booking">
+        <div class="coupon">
+          <div class="coupon-copy">
+            <span class="kicker">04 / Бронь</span>
+            <h2>Забронировать стол</h2>
+            <p>Напишите имя и телефон — подтвердим стол в течение 15 минут. На компанию от шести человек лучше за день.</p>
+            <p class="form-note" style="margin-top:12px">Демо-макет: данные остаются в браузере и никуда не отправляются.</p>
+          </div>
+          <form class="form" data-demo-form data-success="success-cafe">
+            <div class="form-row">
+              <div class="field">
+                <label for="cafe-name">Имя</label>
+                <input id="cafe-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+              </div>
+              <div class="field">
+                <label for="cafe-phone">Телефон</label>
+                <input id="cafe-phone" name="phone" type="tel" autocomplete="tel" placeholder="+373" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="cafe-date">Дата</label>
+                <input id="cafe-date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="cafe-time">Время</label>
+                <input id="cafe-time" name="time" type="time" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cafe-guests">Гостей</label>
+              <select id="cafe-guests" name="guests">
+                <option>1–2</option>
+                <option>3–4</option>
+                <option>5–6</option>
+                <option>больше шести</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Забронировать</button>
+          </form>
+          <div class="success" id="success-cafe" tabindex="-1" hidden>
+            Демо-режим: бронь собрана, но не отправлена. В рабочей версии она уйдёт администратору в Telegram или на почту.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon-top">
+        <span class="mark">ПОЛДЕНЬ</span>
+        <p>Кофейня на двенадцать мест. Своя обжарка, завтраки весь день.</p>
+      </div>
+      <div class="colophon-grid">
+        <div>
+          <h3>Адрес</h3>
+          <p>ул. Пушкина, 8<br>Бельцы, Молдова</p>
+        </div>
+        <div>
+          <h3>Режим</h3>
+          <p>Ежедневно<br>8:00–21:00</p>
+        </div>
+        <div>
+          <h3>Связь</h3>
+          <p><a href="tel:+37360234567">+373 60 234 567</a><br><a href="https://instagram.com">Instagram</a></p>
+        </div>
+      </div>
+      <div class="colophon-note">Демо-макет · бренд вымышленный · <a href="index.html">Мастерская сайтов</a></div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.querySelector("[data-demo-form]");
+      if (!form) return;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const success = document.getElementById(form.getAttribute("data-success"));
+        form.hidden = true;
+        if (success) {
+          success.hidden = false;
+          success.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

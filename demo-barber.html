@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ТИСК — барбершоп в Бельцах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Onest:wght@400;500;600&amp;family=Russo+One&amp;display=swap">
+  <style>
+    :root {
+      --black: #111110;
+      --panel: #191816;
+      --bone: #ede3d0;
+      --muted: #a49a88;
+      --line: #2e2b27;
+      --red: #d24a2f;
+      --red-ink: #111110;
+      --font-display: "Russo One", "Arial Black", sans-serif;
+      --font-body: "Onest", "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --pad: clamp(16px, 4vw, 40px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--black);
+      color: var(--bone);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--black);
+      z-index: 70;
+      pointer-events: none;
+    }
+    [hidden] { display: none !important; }
+    img, svg { max-width: 100%; }
+    p { margin: 0; }
+    a { color: inherit; }
+    ::selection { background: var(--red); color: var(--bone); }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    .page { margin-left: 64px; }
+
+    .rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 60;
+      width: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      background: #0c0c0b;
+      border-right: 1px solid var(--line);
+    }
+    .rail-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rail-phone {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .14em;
+      color: var(--bone);
+      text-decoration: none;
+    }
+    .rail-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+
+    .top {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 16px var(--pad);
+      background: var(--black);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font: 400 28px/1 var(--font-display);
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--red); }
+    .nav { display: flex; gap: 22px; }
+    .nav a {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--bone); }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      background: var(--red);
+      color: var(--red-ink);
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--red);
+      transition: background .18s, color .18s;
+    }
+    .cta:hover { background: var(--bone); color: var(--black); border-color: var(--bone); }
+
+    .poster {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(32px, 6vw, 72px) calc(var(--pad) + 56px) clamp(32px, 5vw, 56px) var(--pad);
+      border-bottom: 2px solid var(--line);
+    }
+    .poster-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .poster-meta::before { content: ""; width: 8px; height: 8px; background: var(--red); }
+    .poster h1 {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 0;
+      font: 400 clamp(3.8rem, 13vw, 12.5rem)/0.96 var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+    }
+    .poster h1 span { display: block; }
+    .outline { color: transparent; -webkit-text-stroke: 2px var(--bone); }
+    .red-word { color: var(--red); }
+    .poster-bottom {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 24px;
+      align-items: end;
+      margin-top: clamp(24px, 4vw, 40px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .lede { max-width: 34ch; color: var(--muted); font-size: 15px; }
+    .ticket {
+      display: grid;
+      gap: 4px;
+      min-width: 220px;
+      padding: 14px 18px;
+      border: 1px dashed var(--red);
+      background: var(--panel);
+    }
+    .ticket span {
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ticket strong { font: 400 32px/1 var(--font-display); color: var(--red); }
+    .ticket small { font: 400 12px/1 var(--font-mono); color: var(--muted); }
+    .stripe {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      width: 48px;
+      background: repeating-linear-gradient(135deg, var(--red) 0 12px, var(--bone) 12px 24px, var(--black) 24px 36px);
+      opacity: .9;
+      pointer-events: none;
+    }
+
+    .marquee {
+      overflow: hidden;
+      background: var(--red);
+      color: var(--red-ink);
+      border-bottom: 2px solid var(--black);
+    }
+    .marquee-track { display: flex; width: max-content; animation: run 26s linear infinite; }
+    .marquee-group { display: flex; flex: none; align-items: center; gap: 28px; padding: 11px 0 11px 28px; }
+    .marquee-group span {
+      white-space: nowrap;
+      font: 400 20px/1 var(--font-display);
+      text-transform: uppercase;
+    }
+    .marquee-group span::after { content: "◆"; margin-left: 28px; font-size: 11px; }
+    @keyframes run { to { transform: translateX(-50%); } }
+
+    .board {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 64px);
+      padding: clamp(48px, 8vw, 88px) var(--pad);
+      border-bottom: 2px solid var(--line);
+    }
+    .board-title { position: sticky; top: 110px; align-self: start; }
+    .board-title .num {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .board-title h2 {
+      margin: 10px 0 0;
+      font: 400 clamp(2.4rem, 5vw, 4.5rem)/0.9 var(--font-display);
+      text-transform: uppercase;
+    }
+    .board-title p { margin-top: 16px; max-width: 24ch; color: var(--muted); font-size: 14px; }
+    .rows { border-top: 2px solid var(--bone); }
+    .row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--bone);
+      text-decoration: none;
+      transition: background .18s, padding .18s;
+    }
+    .row:hover { background: var(--panel); padding-inline: 12px; }
+    .rnum {
+      font: 400 clamp(2rem, 4vw, 3.2rem)/1 var(--font-display);
+      color: transparent;
+      -webkit-text-stroke: 1px var(--muted);
+    }
+    .rname { font: 400 clamp(1.2rem, 2.4vw, 1.8rem)/1.1 var(--font-display); text-transform: uppercase; }
+    .rdesc { display: block; margin-top: 4px; font: 400 12px/1.4 var(--font-mono); color: var(--muted); }
+    .rprice { white-space: nowrap; font: 400 clamp(1.1rem, 2vw, 1.5rem)/1 var(--font-display); color: var(--red); }
+
+    .masters, .reviews {
+      padding: clamp(48px, 8vw, 88px) var(--pad);
+      border-bottom: 2px solid var(--line);
+    }
+    .section-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-top .num {
+      display: block;
+      margin-bottom: 10px;
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .section-top h2 {
+      margin: 0;
+      font: 400 clamp(2.4rem, 5vw, 4.5rem)/0.9 var(--font-display);
+      text-transform: uppercase;
+    }
+    .section-top p { max-width: 36ch; color: var(--muted); font-size: 14px; }
+    .master-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .master {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--line);
+      background: repeating-linear-gradient(135deg, var(--panel) 0 10px, #23211e 10px 20px);
+    }
+    .avatar span { font: 400 clamp(2rem, 4vw, 3rem)/1 var(--font-display); color: var(--red); }
+    .master-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .master h3 { margin: 0; font: 400 20px/1 var(--font-display); text-transform: uppercase; }
+    .master p { font: 400 11px/1.5 var(--font-mono); color: var(--muted); }
+
+    .review-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--bone); }
+    .review {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      padding: 24px 24px 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .review:nth-child(even) { padding: 24px 0 24px 24px; border-left: 1px solid var(--line); }
+    .review blockquote { margin: 0; font: 500 clamp(1.05rem, 1.8vw, 1.35rem)/1.35 var(--font-body); }
+    .review cite {
+      font: 400 10px/1 var(--font-mono);
+      font-style: normal;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .booking {
+      padding: clamp(48px, 8vw, 88px) var(--pad);
+      background: var(--bone);
+      color: var(--black);
+      border-bottom: 2px solid var(--black);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+    }
+    .booking .num {
+      display: block;
+      margin-bottom: 10px;
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #8a3a27;
+    }
+    .booking h2 {
+      margin: 0;
+      font: 400 clamp(2.8rem, 6vw, 5rem)/0.85 var(--font-display);
+      text-transform: uppercase;
+    }
+    .booking-copy p { margin-top: 16px; max-width: 36ch; color: #5c5348; font-size: 14px; }
+    .form { display: grid; gap: 14px; min-width: 0; }
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field label {
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #5c5348;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--black);
+      border-radius: 0;
+      background: transparent;
+      color: var(--black);
+      font: 500 15px/1.3 var(--font-body);
+    }
+    .field input::placeholder { color: #8b8172; }
+    .field input:focus, .field select:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border: 2px solid var(--black);
+      background: var(--black);
+      color: var(--bone);
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .18s, color .18s;
+    }
+    .btn-dark:hover { background: var(--red); border-color: var(--red); color: var(--bone); }
+    .success {
+      padding: 16px;
+      border: 2px solid var(--black);
+      background: #fffdf7;
+      color: var(--black);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .form-note { font-size: 12px; color: #6f6558; line-height: 1.45; }
+
+    .footer {
+      padding: clamp(40px, 7vw, 64px) var(--pad);
+      background: var(--black);
+      color: var(--muted);
+    }
+    .footer-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer .big {
+      font: 400 clamp(3rem, 10vw, 8rem)/0.8 var(--font-display);
+      text-transform: uppercase;
+      color: var(--bone);
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 24px; }
+    .footer h3 {
+      margin: 0 0 8px;
+      font: 500 10px/1 var(--font-mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .footer p, .footer a { font-size: 14px; color: var(--muted); text-decoration: none; line-height: 1.6; }
+    .footer a:hover { color: var(--bone); }
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font: 400 10px/1.5 var(--font-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none; }
+    }
+
+    @media (max-width: 1000px) {
+      .page { margin-left: 0; }
+      .rail { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .poster { padding-right: calc(var(--pad) + 32px); }
+      .stripe { right: 0; width: 28px; opacity: .6; }
+      .poster-bottom { grid-template-columns: 1fr; }
+      .ticket { min-width: 0; }
+      .board { grid-template-columns: 1fr; }
+      .board-title { position: static; }
+      .master-grid { grid-template-columns: 1fr; }
+      .master { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; }
+      .avatar { width: 92px; aspect-ratio: 1 / 1; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .review-grid { grid-template-columns: 1fr; }
+      .review:nth-child(odd) { padding-right: 0; }
+      .review:nth-child(even) { padding-left: 0; border-left: 0; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { display: none; }
+      .poster h1 { font-size: clamp(3.2rem, 17vw, 6rem); }
+      .row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 520px) {
+      .stripe { display: none; }
+      .poster { padding-right: var(--pad); }
+      .row { grid-template-columns: 36px minmax(0, 1fr); }
+      .rprice { grid-column: 2; justify-self: start; margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail">
+    <span class="rail-label">Барбершоп · Бельцы · с 2019</span>
+    <span class="rail-dot" aria-hidden="true"></span>
+    <a class="rail-phone" href="tel:+37360123456">+373 60 123 456</a>
+  </div>
+
+  <div class="page">
+    <header class="top">
+      <a class="logo" href="#top">ТИСК<span>.</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Прайс</a>
+        <a href="#masters">Мастера</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#booking">Запись</a>
+      </nav>
+      <a class="cta" href="#booking">Занять время</a>
+    </header>
+
+    <main id="top">
+      <section class="poster">
+        <div class="poster-meta">Est. 2019 · Bălți · Moldova</div>
+        <h1>
+          <span>Стрижка</span>
+          <span class="outline">Борода</span>
+          <span class="red-word">Бритьё</span>
+        </h1>
+        <div class="poster-bottom">
+          <p class="lede">Три кресла. Один мастер на гостя. Запись по времени — без очереди в коридоре.</p>
+          <div class="ticket">
+            <span>Стрижка + борода</span>
+            <strong>350 MDL</strong>
+            <small>60 минут · горячее полотенце</small>
+          </div>
+          <a class="cta" href="#booking">Записаться</a>
+        </div>
+        <div class="stripe" aria-hidden="true"></div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Запись без звонка</span><span>Мужские стрижки</span><span>Борода</span><span>Королевское бритьё</span><span>Кофе за счёт заведения</span>
+          </div>
+          <div class="marquee-group">
+            <span>Запись без звонка</span><span>Мужские стрижки</span><span>Борода</span><span>Королевское бритьё</span><span>Кофе за счёт заведения</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="board" id="services">
+        <div class="board-title">
+          <span class="num">01 / прайс</span>
+          <h2>Прайс</h2>
+          <p>Время указано с консультацией. Оплата на месте: картой или наличными.</p>
+        </div>
+        <div class="rows">
+          <a class="row" href="#booking">
+            <span class="rnum">01</span>
+            <span><span class="rname">Мужская стрижка</span><span class="rdesc">45 минут · мытьё, стрижка, укладка</span></span>
+            <span class="rprice">250 MDL</span>
+          </a>
+          <a class="row" href="#booking">
+            <span class="rnum">02</span>
+            <span><span class="rname">Стрижка + борода</span><span class="rdesc">60 минут · форма, контур, горячее полотенце</span></span>
+            <span class="rprice">350 MDL</span>
+          </a>
+          <a class="row" href="#booking">
+            <span class="rnum">03</span>
+            <span><span class="rname">Королевское бритьё</span><span class="rdesc">30 минут · опасная бритва, два прохода</span></span>
+            <span class="rprice">200 MDL</span>
+          </a>
+          <a class="row" href="#booking">
+            <span class="rnum">04</span>
+            <span><span class="rname">Детская стрижка</span><span class="rdesc">30 минут · до 12 лет, без спешки</span></span>
+            <span class="rprice">180 MDL</span>
+          </a>
+          <a class="row" href="#booking">
+            <span class="rnum">05</span>
+            <span><span class="rname">Камуфляж седины</span><span class="rdesc">40 минут · тон в тон, без рыжины</span></span>
+            <span class="rprice">300 MDL</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="masters" id="masters">
+        <div class="section-top">
+          <div>
+            <span class="num">02 / команда</span>
+            <h2>Мастера</h2>
+          </div>
+          <p>Каждый мастер ведёт своего гостя от консультации до укладки. Без передачи из рук в руки.</p>
+        </div>
+        <div class="master-grid">
+          <article class="master">
+            <div class="avatar"><span>А</span></div>
+            <div class="master-info">
+              <h3>Артём</h3>
+              <p>Стрижки и борода<br>7 лет · пн–ср</p>
+            </div>
+          </article>
+          <article class="master">
+            <div class="avatar"><span>Д</span></div>
+            <div class="master-info">
+              <h3>Дима</h3>
+              <p>Классика и бритьё<br>5 лет · чт–сб</p>
+            </div>
+          </article>
+          <article class="master">
+            <div class="avatar"><span>С</span></div>
+            <div class="master-info">
+              <h3>Сергей</h3>
+              <p>Детские стрижки<br>4 года · сб</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="reviews" id="reviews">
+        <div class="section-top">
+          <div>
+            <span class="num">03 / отзывы</span>
+            <h2>Гости</h2>
+          </div>
+          <p>Коротко, без рекламных формулировок. Полные отзывы — в карточке Google.</p>
+        </div>
+        <div class="review-grid">
+          <div class="review">
+            <blockquote>«Записался в 9:40 — в 10:00 уже сидел в кресле. Форма держится третью неделю.»</blockquote>
+            <cite>Андрей, 34</cite>
+          </div>
+          <div class="review">
+            <blockquote>«Наконец-то нашли мастера, который слышит, что просишь.»</blockquote>
+            <cite>Виктор, 28</cite>
+          </div>
+          <div class="review">
+            <blockquote>«Борода после горячего полотенца — отдельный вид удовольствия.»</blockquote>
+            <cite>Сергей, 41</cite>
+          </div>
+          <div class="review">
+            <blockquote>«Привожу сына на стрижку: быстро, спокойно, без слёз.»</blockquote>
+            <cite>Дмитрий, 37</cite>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking" id="booking">
+        <div class="booking-grid">
+          <div class="booking-copy">
+            <span class="num">04 / запись</span>
+            <h2>Занять время</h2>
+            <p>Оставьте имя и телефон — мастер подтвердит время в течение 15 минут. Если удобнее, напишите в Instagram.</p>
+            <p class="form-note" style="margin-top:12px">Демо-макет: данные остаются в браузере и никуда не отправляются.</p>
+          </div>
+          <form class="form" data-demo-form data-success="success-barber">
+            <div class="form-row">
+              <div class="field">
+                <label for="barber-name">Имя</label>
+                <input id="barber-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+              </div>
+              <div class="field">
+                <label for="barber-phone">Телефон</label>
+                <input id="barber-phone" name="phone" type="tel" autocomplete="tel" placeholder="+373" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="barber-service">Услуга</label>
+              <select id="barber-service" name="service">
+                <option>Мужская стрижка — 250 MDL</option>
+                <option>Стрижка + борода — 350 MDL</option>
+                <option>Королевское бритьё — 200 MDL</option>
+                <option>Детская стрижка — 180 MDL</option>
+                <option>Камуфляж седины — 300 MDL</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="barber-date">Дата и время</label>
+              <input id="barber-date" name="date" type="datetime-local" required>
+            </div>
+            <button class="btn-dark" type="submit">Отправить заявку</button>
+          </form>
+          <div class="success" id="success-barber" tabindex="-1" hidden>
+            Демо-режим: заявка собрана, но не отправлена. В рабочей версии она уйдёт мастеру в Telegram или на почту.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="big">ТИСК</div>
+        <a class="cta" href="#booking">Записаться</a>
+      </div>
+      <div class="footer-grid">
+        <div>
+          <h3>Адрес</h3>
+          <p>ул. Индепенденцей, 12<br>Бельцы, Молдова</p>
+        </div>
+        <div>
+          <h3>Режим</h3>
+          <p>Пн–Сб, 10:00–20:00<br>Воскресенье — выходной</p>
+        </div>
+        <div>
+          <h3>Связь</h3>
+          <p><a href="tel:+37360123456">+373 60 123 456</a><br><a href="https://instagram.com">Instagram</a></p>
+        </div>
+      </div>
+      <div class="footer-note">Демо-макет · бренд вымышленный · <a href="index.html">Мастерская сайтов</a></div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.querySelector("[data-demo-form]");
+      if (!form) return;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const success = document.getElementById(form.getAttribute("data-success"));
+        form.hidden = true;
+        if (success) {
+          success.hidden = false;
+          success.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
