@@ -1,0 +1,431 @@
+/* Shared motion layer: scroll reveals, hover micro-interactions, progress line.
+   Loaded after each page's own styles. Uses the page's accent colour through
+   a fallback chain so it works with all four design systems. */
+
+:root {
+  --motion-accent: var(--accent, var(--red, var(--olive, var(--plum, #2f3fe0))));
+  --motion-ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+/* Reveal on scroll. Uses the separate `translate` property so hover
+   transforms on the same element keep working. */
+
+html.motion-ready [data-reveal] {
+  opacity: 0;
+  translate: 0 26px;
+}
+
+html.motion-ready [data-reveal].is-visible {
+  animation: motion-reveal .75s var(--motion-ease) both;
+  animation-delay: calc(var(--reveal-delay, 0) * 70ms);
+}
+
+@keyframes motion-reveal {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Back button: shown on inner pages, falls back to the home page. */
+
+.back-btn {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line, currentColor);
+  background: var(--surface, var(--panel, var(--paper, #f3f4ee)));
+  color: var(--fg, var(--bone, var(--ink, #151713)));
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .6rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(8px);
+  transition: transform .25s var(--motion-ease), border-color .25s ease, background .25s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--motion-accent);
+}
+
+.back-btn span {
+  font-size: .9rem;
+  line-height: 1;
+}
+
+@media (max-width: 560px) {
+  .back-btn {
+    padding: .5rem .65rem;
+    font-size: .54rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-btn {
+    transition: none;
+  }
+  .back-btn:hover {
+    transform: none;
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 200;
+  height: 2px;
+  background: var(--motion-accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+  transition: transform .12s linear;
+  pointer-events: none;
+}
+
+/* Buttons: light sweep on hover */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, .38) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform .65s var(--motion-ease);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(130%);
+}
+
+/* Cards lift gently */
+
+.module,
+.bundle,
+.support-card,
+.price-cta,
+.index-card,
+.facts,
+.receipt,
+.menu-card,
+.ticket {
+  transition:
+    transform .35s var(--motion-ease),
+    box-shadow .35s var(--motion-ease),
+    border-color .35s var(--motion-ease);
+}
+
+.module:hover,
+.bundle:hover,
+.support-card:hover,
+.price-cta:hover,
+.index-card:hover,
+.facts:hover,
+.receipt:hover,
+.menu-card:hover,
+.ticket:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .10);
+}
+
+/* Portfolio demo cards: the big letter and word drift */
+
+.demo-word,
+.demo-cover::before {
+  transition: transform .65s var(--motion-ease);
+}
+
+.demo-card:hover .demo-word {
+  transform: translateY(-3px);
+}
+
+.demo-card:hover .demo-cover::before {
+  transform: translate(-3%, -2%) scale(1.05);
+}
+
+/* Price lines: leader comes alive */
+
+.leader,
+.svc-fill,
+.menu-dots,
+.mini-dots {
+  transition: border-color .3s ease, background-color .3s ease;
+}
+
+.line:hover .leader,
+.svc:hover .svc-fill {
+  border-color: var(--motion-accent);
+}
+
+.line-name,
+.svc-name,
+.menu-item > span:first-child {
+  transition: color .3s ease;
+}
+
+.line:hover .line-name,
+.svc:hover .svc-name,
+.menu-item:hover > span:first-child {
+  color: var(--motion-accent);
+}
+
+/* Barshop price rows slide a little */
+
+.rows .row {
+  transition: transform .3s var(--motion-ease), background-color .3s ease;
+}
+
+.rows .row:hover {
+  transform: translateX(5px);
+}
+
+/* Nav underline slides in */
+
+.topbar .nav a,
+.masthead-nav a,
+.contents a {
+  position: relative;
+}
+
+.topbar .nav a::after,
+.masthead-nav a::after,
+.contents a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.28em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .32s var(--motion-ease);
+}
+
+.topbar .nav a:hover::after,
+.masthead-nav a:hover::after,
+.contents a:hover::after {
+  transform: scaleX(1);
+}
+
+/* FAQ answer eases in */
+
+.faq details[open] p {
+  animation: motion-text-in .45s var(--motion-ease) both;
+}
+
+@keyframes motion-text-in {
+  from {
+    opacity: 0;
+    translate: 0 -7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Soft life in decorative pieces */
+
+.hero-mark,
+.card-icon {
+  animation: motion-float 9s ease-in-out infinite;
+}
+
+.rail-dot {
+  animation: motion-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes motion-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -11px, 0); }
+}
+
+@keyframes motion-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(210, 74, 47, .28); }
+  50% { box-shadow: 0 0 0 7px rgba(210, 74, 47, 0); }
+}
+
+/* Line drawings come alive when their block appears */
+
+html.motion-ready .hero-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready .story-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready .frame-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready .panel-art svg :is(path, circle, ellipse, rect, line, polyline, polygon) {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+}
+
+html.motion-ready [data-reveal].is-visible.hero-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready [data-reveal].is-visible .hero-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready [data-reveal].is-visible.story-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready [data-reveal].is-visible .story-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready [data-reveal].is-visible.frame-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready [data-reveal].is-visible .frame-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready [data-reveal].is-visible.panel-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+html.motion-ready [data-reveal].is-visible .panel-art svg :is(path, circle, ellipse, rect, line, polyline, polygon) {
+  animation: motion-draw 2.2s var(--motion-ease) forwards;
+}
+
+@keyframes motion-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.story-art svg,
+.hero-art svg,
+.frame-art svg,
+.panel-art svg {
+  transition: transform .6s var(--motion-ease);
+}
+
+.story-art:hover svg,
+.hero-art:hover svg,
+.frame-art:hover svg,
+.panel-art:hover svg {
+  transform: scale(1.035);
+}
+
+.how-step {
+  transition: border-color .3s ease, transform .3s var(--motion-ease);
+}
+
+.how-step:hover {
+  border-color: var(--motion-accent);
+  transform: translateY(-2px);
+}
+
+/* Page chrome eases in */
+
+.topbar,
+.masthead,
+.top {
+  animation: motion-bar-in .65s var(--motion-ease) both;
+}
+
+@keyframes motion-bar-in {
+  from { opacity: 0; translate: 0 -10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* A slow glow behind the portfolio hero */
+
+.hero--glow::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -18%;
+  right: -8%;
+  width: min(52vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%);
+  filter: blur(8px);
+  animation: motion-glow 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes motion-glow {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-7%, 9%, 0) scale(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-reveal] {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+
+  .scroll-progress {
+    transition: none;
+  }
+
+  .btn::after,
+  .btn:hover::after {
+    display: none;
+  }
+
+  .hero-mark,
+  .card-icon,
+  .rail-dot,
+  .hero--glow::before {
+    animation: none;
+  }
+
+  .module,
+  .bundle,
+  .support-card,
+  .price-cta,
+  .index-card,
+  .facts,
+  .receipt,
+  .menu-card,
+  .ticket,
+  .demo-word,
+  .demo-cover::before,
+  .rows .row {
+    transition: none;
+  }
+
+  .module:hover,
+  .bundle:hover,
+  .support-card:hover,
+  .price-cta:hover,
+  .index-card:hover,
+  .facts:hover,
+  .receipt:hover,
+  .menu-card:hover,
+  .ticket:hover {
+    transform: none;
+  }
+
+  .faq details[open] p {
+    animation: none;
+  }
+
+  html.motion-ready .hero-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+  html.motion-ready .story-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+  html.motion-ready .frame-art svg :is(path, circle, ellipse, rect, line, polyline, polygon),
+  html.motion-ready .panel-art svg :is(path, circle, ellipse, rect, line, polyline, polygon) {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .story-art svg,
+  .hero-art svg,
+  .frame-art svg,
+  .panel-art svg,
+  .how-step {
+    transition: none;
+  }
+
+  .story-art:hover svg,
+  .hero-art:hover svg,
+  .frame-art:hover svg,
+  .panel-art:hover svg {
+    transform: none;
+  }
+
+  .topbar,
+  .masthead,
+  .top {
+    animation: none;
+  }
+}

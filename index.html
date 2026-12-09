@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Onest:wght@400;500;600&amp;family=Unbounded:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="assets/base.css?v=20261208-2">
+<link rel="stylesheet" href="assets/base.css?v=20261209-4">
+<link rel="stylesheet" href="assets/motion.css?v=20261209-6">
 </head>
 <body>
 
@@ -23,11 +24,13 @@
       <span>сайты для бизнеса · бельцы</span>
     </a>
     <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="nav-index">
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
       <span data-menu-label>Меню</span>
     </button>
     <nav class="nav" id="nav-index" data-menu aria-label="Основная навигация">
       <a href="#demos">Примеры</a>
       <a href="#price">Цены</a>
+      <a href="demo-cabinet.html">Кабинет</a>
       <a href="#process">Процесс</a>
       <a href="#faq">Вопросы</a>
       <a class="nav-phone" href="#contact">Написать</a>
@@ -36,14 +39,14 @@
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero hero--glow">
     <span class="hero-mark" aria-hidden="true">М</span>
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="eyebrow">Сайты для малого бизнеса · Бельцы</span>
           <h1>Сайт за три дня. Дизайн под ваш бизнес.</h1>
-          <p class="hero-lede">Три готовых стиля: афиша, журнал, галерея. Подбираю оформление под ваш бизнес, а не просто меняю цвета у одного шаблона. Текст, сборка, версия для телефона и запуск — в одной цене.</p>
+          <p class="hero-lede">Три направления — афиша, журнал, галерея. Подбираю оформление под ваш бизнес, а не просто меняю цвета у одного шаблона. Внутри направления меняются порядок блоков, шрифты и палитра. Текст, сборка, версия для телефона и запуск — в одной цене.</p>
           <div class="hero-actions">
             <a class="btn" href="#demos">Смотреть примеры</a>
             <a class="btn btn-ghost" href="#price">Цены и сроки</a>
@@ -85,8 +88,8 @@
       <div class="section-head">
         <span class="num">01 / примеры</span>
         <div>
-          <h2>Три разных стиля, а не три цвета.</h2>
-          <p>У каждого примера свой вид и порядок разделов: афиша для барбершопа, журнал для кофейни, галерея для студии. Общее только главное: сайт быстро открывается, удобен на телефоне и умеет принимать заявки.</p>
+          <h2>Три направления, а не три шаблона.</h2>
+          <p>У каждого примера свой вид и порядок разделов: афиша для барбершопа, журнал для кофейни, галерея для студии. Это не готовые шаблоны: внутри направления можно менять порядок блоков, шрифты, палитру и добавлять разделы. Общее только главное: сайт быстро открывается, удобен на телефоне и умеет принимать заявки.</p>
         </div>
       </div>
       <div class="demos">
@@ -136,7 +139,7 @@
         <span class="num">02 / цены</span>
         <div>
           <h2>Фиксированные цены</h2>
-          <p>Обычные сайты, дополнения для кафе и готовые наборы. Меню и языки подробно, условия и пример расчёта — в <a class="text-link" href="price-list.html">полном прайс-листе</a>.</p>
+          <p>Обычные сайты, дополнения для кафе и готовые наборы. Меню, языки и сложные проекты считаем индивидуально — напишите, и я пришлю расчёт.</p>
         </div>
       </div>
       <div class="price-list">
@@ -146,7 +149,8 @@
             <ul>
               <li>одна страница</li>
               <li>до пяти разделов</li>
-              <li>форма заявки (не отправляет)</li>
+              <li>форма заявки в макете</li>
+              <li>подключение формы — +200 лей</li>
               <li>текст</li>
               <li>удобно на телефоне</li>
             </ul>
@@ -160,7 +164,8 @@
               <li>до восьми разделов</li>
               <li>цены или услуги</li>
               <li>отзывы</li>
-              <li>форма заявки (не отправляет)</li>
+              <li>форма заявки в макете</li>
+              <li>подключение формы — +200 лей</li>
               <li>меню до 15 позиций</li>
               <li>настройка для поиска в Google</li>
             </ul>
@@ -191,16 +196,19 @@
           <article class="module">
             <div class="module-head">
               <h3>Личный кабинет</h3>
-              <span class="tag">спеццена</span>
+              <span class="tag">скидка 1 000</span>
             </div>
             <div class="price-big">2 500 <span>лей</span></div>
-            <p class="price-sub">обычная цена — 3 500 лей</p>
+            <p class="price-sub"><s>3 500 лей</s> · скидка 1 000 лей</p>
             <ul class="ticks column">
-              <li>фото, меню, тексты, контакты</li>
+              <li>меню, цены, фото, тексты и контакты</li>
+              <li>меняете сами, без программиста</li>
+              <li>изменения сразу на сайте</li>
               <li>вход и пароль</li>
-              <li>установка и запуск</li>
+              <li>установка на сервер и запуск</li>
             </ul>
-            <p class="note">Нужно размещение и поддержка.</p>
+            <p class="note">Размещение на сервере — 200–250 лей/мес. Поддержка — 600 лей/мес, ИИ-перевод — 150 лей/мес.</p>
+            <a class="module-link" href="demo-cabinet.html">Посмотреть, как это работает →</a>
           </article>
 
           <article class="module">
@@ -221,13 +229,13 @@
           <article class="module">
             <div class="module-head">
               <h3>Заказы</h3>
-              <span class="tag">Telegram</span>
+              <span class="tag">скидка 500</span>
             </div>
             <div class="price-big">2 500 <span>лей</span></div>
-            <p class="price-sub">обычная — 3 000 лей</p>
+            <p class="price-sub"><s>3 000 лей</s> · скидка 500 лей</p>
             <ul class="ticks column">
               <li>корзина и доставка</li>
-              <li>заказ приходит в Telegram двум людям</li>
+              <li>заказ приходит в Telegram — в общий чат заведения</li>
               <li>тестовый заказ и обучение</li>
             </ul>
             <p class="note">Нужен личный кабинет и поддержка.</p>
@@ -252,7 +260,7 @@
             </ul>
             <div class="bundle-price">
               <strong>2 990</strong> <span>лей</span>
-              <small>вместо <s>3 140</s> · экономия 150</small>
+              <small>вместо <s>3 140</s> · скидка 150</small>
             </div>
           </article>
 
@@ -267,12 +275,12 @@
             </ul>
             <div class="bundle-price">
               <strong>6 900</strong> <span>лей</span>
-              <small>вместо <s>7 290</s> · экономия 390</small>
+              <small>вместо <s>7 290</s> · скидка 390</small>
             </div>
           </article>
 
           <article class="bundle featured">
-            <span class="bundle-tag">Выгода 640</span>
+            <span class="bundle-tag">Выгода 1 050</span>
             <h3>Кафе под ключ</h3>
             <p class="bundle-desc">Сайт, личный кабинет, акции и заказы.</p>
             <ul class="ticks column">
@@ -281,8 +289,8 @@
               <li>заказы в Telegram</li>
             </ul>
             <div class="bundle-price">
-              <strong>10 400</strong> <span>лей</span>
-              <small>вместо <s>11 040</s> · экономия 640</small>
+              <strong>9 990</strong> <span>лей</span>
+              <small>вместо <s>11 040</s> · скидка 1 050</small>
             </div>
           </article>
         </div>
@@ -334,6 +342,14 @@
             </div>
             <div class="line">
               <div class="line-top">
+                <span class="line-name">ИИ-перевод меню и текстов</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">150 лей / мес</span>
+              </div>
+              <p class="line-desc">Нажимаете «Перевести» — румынский и английский заполняются. Перевод можно поправить вручную.</p>
+            </div>
+            <div class="line">
+              <div class="line-top">
                 <span class="line-name">Обучение сверх 30 минут</span>
                 <span class="leader" aria-hidden="true"></span>
                 <span class="line-price">200 лей / час</span>
@@ -373,21 +389,91 @@
             </div>
             <div class="line">
               <div class="line-top">
-                <span class="line-name">Размещение простого сайта</span>
+                <span class="line-name">Размещение сайта без личного кабинета</span>
                 <span class="leader" aria-hidden="true"></span>
                 <span class="line-price">бесплатно</span>
               </div>
-              <p class="line-desc">Бесплатно.</p>
+              <p class="line-desc">Без личного кабинета и сервера.</p>
             </div>
             <div class="line">
               <div class="line-top">
-                <span class="line-name">Сервер для личного кабинета</span>
+                <span class="line-name">Размещение личного кабинета на сервере</span>
                 <span class="leader" aria-hidden="true"></span>
                 <span class="line-price">200–250 лей / мес</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="price-block">
+        <div class="block-head">
+          <h3>Меню и языки</h3>
+          <span class="mono">если нужно больше</span>
+        </div>
+        <div class="lines-grid">
+          <div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Меню 16–50 позиций</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">+500 лей</span>
+              </div>
+            </div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Меню 51–100 позиций</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">+900 лей</span>
+              </div>
+            </div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Меню свыше 100 позиций</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">+20 лей / позиция</span>
+              </div>
+            </div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Перенос меню из PDF, фото или Glovo</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">+300–500 лей</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Тексты сайта, ещё один язык</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">+650 лей</span>
+              </div>
+            </div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Тексты и поля кабинета, язык</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">+900 лей</span>
+              </div>
+            </div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Перевод меню до 50 позиций</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">+500 лей</span>
+              </div>
+            </div>
+            <div class="line">
+              <div class="line-top">
+                <span class="line-name">Проверка носителем языка</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="line-price">от 500 лей / язык</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="price-note">Полный язык с меню — 1150 лей без кабинета и 1400 лей с кабинетом. Точный расчёт для большого меню или нескольких языков — по запросу.</p>
       </div>
 
       <div class="price-block">
@@ -412,7 +498,7 @@
             <span class="mono">С личным кабинетом и заказами</span>
             <div class="price-big">600 <span>лей / мес</span></div>
             <ul class="ticks column">
-              <li>размещение 200–250 лей</li>
+              <li>размещение на сервере 200–250 лей</li>
               <li>резервные копии с проверкой</li>
               <li>1 час правок в месяц</li>
             </ul>
@@ -424,13 +510,14 @@
 
       <div class="price-cta">
         <div>
-          <h3>Полный прайс-лист</h3>
-          <p>Подробные цены на меню и языки, условия работы, гарантия и пример расчёта на 11 310 лей.</p>
+          <h3>Нужен точный расчёт?</h3>
+          <p>Меню больше 50 позиций, несколько языков, акции и заказы — посчитаем под ваш случай и покажем смету.</p>
         </div>
-        <a class="btn" href="price-list.html">Открыть прайс-лист →</a>
+        <a class="btn" href="#contact">Написать →</a>
       </div>
 
       <p class="price-note">Два круга правок входят в цену. Полная смена оформления после утверждения первого варианта — отдельная задача, обсуждаем заранее.</p>
+      <p class="price-note">Оплата: визитка и одностраничник — 50% в начале, 50% после сдачи. Проекты с личным кабинетом — 30% на старте, 40% после показа кабинета, 30% при запуске.</p>
     </div>
   </section>
 
@@ -479,7 +566,15 @@
       <div class="faq">
         <details>
           <summary>Почему не конструктор?</summary>
-          <p>Готовый конструктор узнаётся по одинаковым разделам и шрифтам. Здесь три разных стиля: афиша, журнал и галерея. Под ваш бизнес выбирается вид и порядок разделов, а не только цвет.</p>
+          <p>Конструктор — это один набор готовых блоков, где меняют цвет и текст, поэтому такие сайты похожи. Здесь другое: три направления — это три способа построить страницу, а не три шаблона. Внутри каждого меняются порядок разделов, сетка, шрифты и палитра, добавляются новые блоки. Поэтому вариантов не три: страница собирается под ваш бизнес. Если нужен совсем другой характер — обсудим четвёртый вариант.</p>
+        </details>
+        <details>
+          <summary>Сколько вариантов дизайна можно выбрать?</summary>
+          <p>Три направления — афиша, журнал и галерея — это отправные точки. Дальше собираем страницу под вас: другой порядок блоков, шрифты, палитра, фотографии и акценты. Можно смешать направления или принести свой референс. Готового шаблона, который выглядит у всех одинаково, здесь нет.</p>
+        </details>
+        <details>
+          <summary>Что умеет личный кабинет?</summary>
+          <p>Владелец сам меняет меню, цены, фото, тексты, контакты и режим работы — без программиста. Вход по логину и паролю, изменения сразу появляются на сайте. <a class="text-link" href="demo-cabinet.html">Посмотреть демо личного кабинета →</a></p>
         </details>
         <details>
           <summary>Кто пишет текст?</summary>
@@ -491,7 +586,7 @@
         </details>
         <details>
           <summary>Как проходит оплата?</summary>
-          <p>До 3000 лей — 50/50. Выше — 30% на старте, 40% после показа личного кабинета, 30% при запуске. Наличными или переводом. Показываю, как будет выглядеть сайт, до первого платежа.</p>
+          <p>Визитка и сайт на одну страницу — 50% в начале, 50% после сдачи. Сайты с личным кабинетом и заказами — 30% на старте, 40% после показа личного кабинета и 30% при запуске. Наличными или переводом. Показываю, как будет выглядеть сайт, до первого платежа.</p>
         </details>
         <details>
           <summary>Что нужно от меня?</summary>
@@ -527,12 +622,8 @@
       </div>
       <div>
         <h3>Что делаю</h3>
-        <p>Визитки<br>Сайты на одну страницу<br>Сайты кафе<br>Поддержка</p>
-        <p><a href="price-list.html">Полный прайс-лист →</a></p>
-      </div>
-      <div>
-        <h3>Где нахожусь</h3>
-        <p>Бельцы, Молдова<br>Работаю удалённо<br>2026</p>
+        <p>Визитки<br>Сайты на одну страницу<br>Сайты кафе<br>Личный кабинет<br>Поддержка</p>
+        <p><a href="#price">Цены →</a></p>
       </div>
     </div>
     <div class="foot-note">
@@ -542,6 +633,7 @@
   </div>
 </footer>
 
-<script src="assets/app.js" defer></script>
+<script src="assets/motion.js?v=20261209-4" defer></script>
+<script src="assets/app.js?v=20261209-4" defer></script>
 </body>
 </html>

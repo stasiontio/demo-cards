@@ -18,6 +18,23 @@
     menu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setMenu(false));
     });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.classList.contains("open")) setMenu(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!menu.classList.contains("open")) return;
+      if (menu.contains(event.target) || menuBtn.contains(event.target)) return;
+      setMenu(false);
+    });
+
+    const wide = window.matchMedia("(min-width: 821px)");
+    if (wide.addEventListener) {
+      wide.addEventListener("change", (event) => {
+        if (event.matches) setMenu(false);
+      });
+    }
   }
 
   document.querySelectorAll("form[data-demo-form]").forEach((form) => {
