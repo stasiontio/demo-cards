@@ -8,6 +8,19 @@
   const TRANSLATE_DEMO_NOTE = "ИИ-перевод доступен с подключением опции «ИИ-перевод» — 150 лей/мес. В демо перевод не выполняется.";
   const CATEGORY_ORDER = ["rolls", "pizza", "burgers", "drinks", "desserts"];
 
+  const TAB_LABELS = {
+    overview: "Обзор",
+    menu: "Меню и цены",
+    media: "Фото",
+    content: "Тексты",
+    contacts: "Контакты",
+    promos: "Акции",
+    orders: "Заказы",
+    publish: "Публикация",
+    journal: "История действий",
+    settings: "Настройки"
+  };
+
   const CATEGORIES = [
     { id: "rolls", ru: "Роллы", ro: "Rulouri", en: "Rolls" },
     { id: "pizza", ru: "Пицца", ro: "Pizza", en: "Pizza" },
@@ -18,7 +31,7 @@
 
   const ITEMS = [
     {
-      id: 1, cat: "rolls", price: 115, glovo: 135, color: "#d9a066", visible: true,
+      id: 1, cat: "rolls", price: 115, color: "#d9a066", visible: true,
       roDesc: "somon, brânză cremoasă, castravete",
       enDesc: "salmon, cream cheese, cucumber",
       texts: {
@@ -28,7 +41,7 @@
       }
     },
     {
-      id: 2, cat: "rolls", price: 125, glovo: 145, color: "#e0b07f", visible: true,
+      id: 2, cat: "rolls", price: 125, color: "#e0b07f", visible: true,
       roDesc: "crab, avocado, icre tobiko",
       enDesc: "crab, avocado, tobiko caviar",
       texts: {
@@ -38,7 +51,7 @@
       }
     },
     {
-      id: 3, cat: "rolls", price: 145, glovo: 165, color: "#c98a5e", visible: true,
+      id: 3, cat: "rolls", price: 145, color: "#c98a5e", visible: true,
       roDesc: "anghilă, brânză cremoasă, sos unagi",
       enDesc: "eel, cream cheese, unagi sauce",
       texts: {
@@ -48,7 +61,7 @@
       }
     },
     {
-      id: 4, cat: "pizza", price: 120, glovo: 140, color: "#d98b5f", visible: true,
+      id: 4, cat: "pizza", price: 120, color: "#d98b5f", visible: true,
       roDesc: "roșii, mozzarella, busuioc",
       enDesc: "tomatoes, mozzarella, basil",
       texts: {
@@ -58,7 +71,7 @@
       }
     },
     {
-      id: 5, cat: "pizza", price: 140, glovo: 160, color: "#b85c4a", visible: true,
+      id: 5, cat: "pizza", price: 140, color: "#b85c4a", visible: true,
       roDesc: "salam picant, mozzarella, sos de roșii",
       enDesc: "spicy salami, mozzarella, tomato sauce",
       texts: {
@@ -68,7 +81,7 @@
       }
     },
     {
-      id: 6, cat: "burgers", price: 160, glovo: 185, color: "#d4a373", visible: true,
+      id: 6, cat: "burgers", price: 160, color: "#d4a373", visible: true,
       roDesc: "orez, somon, brânză cremoasă, sos",
       enDesc: "rice, salmon, cream cheese, sauce",
       texts: {
@@ -78,7 +91,7 @@
       }
     },
     {
-      id: 7, cat: "drinks", price: 45, glovo: 55, color: "#c9a27a", visible: true,
+      id: 7, cat: "drinks", price: 45, color: "#c9a27a", visible: true,
       roDesc: "espresso dublu, lapte 3,2%",
       enDesc: "double espresso, milk 3.2%",
       texts: {
@@ -88,7 +101,7 @@
       }
     },
     {
-      id: 8, cat: "desserts", price: 65, glovo: 75, color: "#e2c079", visible: true,
+      id: 8, cat: "desserts", price: 65, color: "#e2c079", visible: true,
       roDesc: "brânză cremoasă, blat fraged, fructe de pădure",
       enDesc: "cream cheese, shortbread base, berries",
       texts: {
@@ -205,7 +218,7 @@
   ];
 
   const JOURNAL = [
-    { time: "09.12 14:10", action: "Публикация на сайт", entity: "снимок #42", author: "владелец" },
+    { time: "09.12 14:10", action: "Публикация на сайт", entity: "версия #42", author: "владелец" },
     { time: "09.12 13:55", action: "Позиция сохранена", entity: "Филадельфия с лососем", author: "владелец" },
     { time: "09.12 13:40", action: "Перевод RU → RO/EN", entity: "Меню", author: "владелец" },
     { time: "09.12 12:20", action: "Фото загружено", entity: "филадельфия.jpg", author: "владелец" },
@@ -217,7 +230,7 @@
     { id: 42, time: "09.12.2026 14:10", kind: "публикация", note: "Цены на роллы", author: "владелец", current: true },
     { id: 41, time: "08.12.2026 18:20", kind: "публикация", note: "Новая акция 2+1", author: "владелец", current: false },
     { id: 40, time: "07.12.2026 12:05", kind: "публикация", note: "Тексты главной", author: "владелец", current: false },
-    { id: 39, time: "06.12.2026 19:40", kind: "откат", note: "К снимку #37", author: "владелец", current: false }
+    { id: 39, time: "06.12.2026 19:40", kind: "возврат", note: "К версии #37", author: "владелец", current: false }
   ];
 
   const state = {
@@ -326,7 +339,6 @@
     return {
       ...item,
       price: Number($("#item-price").value) || 0,
-      glovo: $("#item-glovo").value === "" ? null : Number($("#item-glovo").value) || 0,
       visible: $("#item-visible").checked,
       color: editorPhoto,
       texts: {
@@ -379,10 +391,9 @@
           <td><strong>${esc(itemName(item))}</strong></td>
           <td>${esc(categoryOf(item.cat).ru)}</td>
           <td>${item.price} лей</td>
-          <td>${item.glovo == null ? "—" : item.glovo + " лей"}</td>
           <td>${item.visible ? '<span class="badge ok">видна</span>' : '<span class="badge">скрыта</span>'} ${ready ? '<span class="badge ok">RU / RO / EN</span>' : '<span class="badge warn">перевод</span>'}</td>
         </tr>`;
-    }).join("") || '<tr><td colspan="6" class="muted">Ничего не найдено.</td></tr>';
+    }).join("") || '<tr><td colspan="5" class="muted">Ничего не найдено.</td></tr>';
 
     fillItemEditor();
     renderSitePreview();
@@ -404,7 +415,6 @@
     $("#item-editor-title").textContent = itemName(item);
     $("#item-category").value = item.cat;
     $("#item-price").value = item.price;
-    $("#item-glovo").value = item.glovo == null ? "" : item.glovo;
     $("#item-visible").checked = item.visible;
     $("#item-name-ru").value = item.texts.ru.name;
     $("#item-desc-ru").value = item.texts.ru.desc;
@@ -501,7 +511,7 @@
 
     const overviewPublish = $("#overview-publish-text");
     if (overviewPublish) {
-      overviewPublish.textContent = `Последняя публикация: ${state.publishedAt} · снимок #${state.publishedId}.`;
+      overviewPublish.textContent = `Последняя публикация: ${state.publishedAt} · версия #${state.publishedId}.`;
     }
 
     $$("[data-mode]").forEach((button) => {
@@ -543,7 +553,7 @@
           ? `Тексты: ${badTexts.length} ключей без перевода`
           : `Тексты: ${TEXTS.length} ключей на трёх языках`
       },
-      { warn: false, text: `Публикация: снимок #${state.publishedId}` }
+      { warn: false, text: `Публикация: версия #${state.publishedId}` }
     ];
     list.innerHTML = rows.map((row) => (
       `<li class="${row.warn ? "is-warn" : ""}">${esc(row.text)}</li>`
@@ -595,7 +605,7 @@
           <td>${esc(row.author || "—")}</td>
           <td>${current
             ? '<span class="badge ok">сейчас на сайте</span>'
-            : `<button class="btn ghost small" type="button" data-rollback="${row.id}">Откатить</button>`}</td>
+            : `<button class="btn ghost small" type="button" data-rollback="${row.id}">Вернуть версию</button>`}</td>
         </tr>`;
     }).join("");
   }
@@ -660,7 +670,6 @@
   const CROP_LABELS = {
     square: { label: "Меню · 1:1", ratio: "1 / 1" },
     hero: { label: "Первый экран · 1:1", ratio: "1 / 1" },
-    wall: { label: "Стена · 4:3", ratio: "4 / 3" },
     wide: { label: "Акции · 16:9", ratio: "16 / 9" }
   };
 
@@ -890,17 +899,6 @@
       </tr>`).join("");
   }
 
-  function renderWall() {
-    const wall = $("#wall-preview");
-    if (!wall) return;
-    wall.innerHTML = Array.from({ length: 16 }, (_, index) => {
-      const photo = PHOTOS[index % PHOTOS.length];
-      return `<span style="--thumb:${photo.color};${photo.url ? `background-image:url('${esc(photo.url)}')` : ""}"></span>`;
-    }).join("");
-    const count = $("#wall-count");
-    if (count) count.textContent = "16 фото";
-  }
-
   function animateCounters() {
     if (countersDone) return;
     countersDone = true;
@@ -934,7 +932,6 @@
     renderOverview();
     renderPublish();
     renderHistory();
-    renderWall();
     updateStatus();
   }
 
@@ -964,7 +961,7 @@
       return false;
     }
     if (!state.dirty) {
-      toast("Публиковать нечего: сайт совпадает с последним снимком.");
+      toast("Публиковать нечего: сайт совпадает с последней версией.");
       return false;
     }
     state.dirty = false;
@@ -980,7 +977,7 @@
       author: "владелец",
       current: true
     });
-    logAction("Публикация на сайт", `снимок #${state.publishedId}`);
+    logAction("Публикация на сайт", `версия #${state.publishedId}`);
     toast("Опубликовано. Изменения уже на сайте.");
     renderAll();
     updateStatus();
@@ -998,6 +995,22 @@
     }
   }
 
+  function setMobileMenu(open) {
+    const trigger = $("#mobile-nav-trigger");
+    const menu = $("#app-nav");
+    if (!trigger || !menu) return;
+    const isMobile = window.matchMedia("(max-width: 980px)").matches;
+    const next = Boolean(open) && isMobile;
+    document.body.classList.toggle("mobile-menu-open", next);
+    trigger.setAttribute("aria-expanded", String(next));
+    if (next) {
+      const active = menu.querySelector("button.active") || menu.querySelector("button");
+      if (active) window.setTimeout(() => active.focus({ preventScroll: true }), 30);
+    } else if (isMobile && menu.contains(document.activeElement)) {
+      trigger.focus({ preventScroll: true });
+    }
+  }
+
   function showTab(name) {
     const panel = $(`[data-panel="${name}"]`);
     if (!panel) return;
@@ -1007,10 +1020,9 @@
     $$("#app-nav button").forEach((button) => {
       button.classList.toggle("active", button.dataset.tab === name);
     });
-    const activeButton = $("#app-nav button.active");
-    if (activeButton && window.innerWidth < 980) {
-      activeButton.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
+    const mobileValue = $("#mobile-nav-value");
+    if (mobileValue && TAB_LABELS[name]) mobileValue.textContent = TAB_LABELS[name];
+    setMobileMenu(false);
     if (name === "menu") renderMenu();
     if (name === "publish") renderPublish();
     if (name === "promos") renderPromos();
@@ -1085,6 +1097,7 @@
         app.hidden = false;
         state.loggedIn = true;
         document.body.classList.add("cabinet-open");
+        setMobileMenu(false);
         renderAll();
         animateCounters();
         toast("Вы вошли в демо-кабинет.");
@@ -1093,6 +1106,7 @@
     });
 
     $("#logout-btn")?.addEventListener("click", () => {
+      setMobileMenu(false);
       $("#app").hidden = true;
       $("#login-panel").hidden = false;
       state.loggedIn = false;
@@ -1102,6 +1116,13 @@
     });
 
     document.addEventListener("click", (event) => {
+      if (document.body.classList.contains("mobile-menu-open")) {
+        const insideMenu = event.target.closest("#app-nav") || event.target.closest(".app-nav-mobile");
+        if (!insideMenu) {
+          setMobileMenu(false);
+          return;
+        }
+      }
       const demo = event.target.closest("[data-demo-only]");
       if (demo) {
         event.preventDefault();
@@ -1116,6 +1137,15 @@
       const goto = event.target.closest("[data-goto]");
       if (goto) {
         showTab(goto.dataset.goto);
+        const focusId = goto.dataset.focus;
+        if (focusId) {
+          window.setTimeout(() => {
+            const field = document.getElementById(focusId);
+            if (!field) return;
+            field.focus({ preventScroll: true });
+            field.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+        }
         return;
       }
       const mode = event.target.closest("[data-mode]");
@@ -1134,11 +1164,24 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
+      if (document.body.classList.contains("mobile-menu-open")) {
+        setMobileMenu(false);
+        return;
+      }
       if (!$("#text-modal").hidden) {
         closeTextModal();
       } else if (!$("#preview-modal").hidden) {
         closePreview();
       }
+    });
+
+    $("#mobile-nav-trigger")?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setMobileMenu(!document.body.classList.contains("mobile-menu-open"));
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 980) setMobileMenu(false);
     });
 
     $("#category-filter")?.addEventListener("change", renderMenu);
@@ -1311,7 +1354,7 @@
 
     $("#totp")?.addEventListener("change", (event) => {
       event.target.checked = false;
-      demoOnly("двухфакторный вход");
+      demoOnly("дополнительная защита входа");
     });
 
     $("#backup-btn")?.addEventListener("click", () => {
@@ -1328,15 +1371,15 @@
       HISTORY.unshift({
         id: state.publishedId,
         time: state.publishedAt,
-        kind: "откат",
-        note: `К снимку #${targetId}`,
+        kind: "возврат",
+        note: `К версии #${targetId}`,
         author: "владелец",
         current: true
       });
       state.dirty = false;
       state.changes = [];
-      logAction("Откат публикации", `к снимку #${targetId}`);
-      toast(`Откат выполнен: сайт вернулся к снимку #${targetId}.`);
+      logAction("Возврат версии", `к версии #${targetId}`);
+      toast(`Возврат выполнен: сайт вернулся к версии #${targetId}.`);
       renderAll();
       updateStatus();
     });

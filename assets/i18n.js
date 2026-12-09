@@ -104,7 +104,7 @@
     "Фото загружено",
     "Акция создана",
     "Тексты сохранены",
-    "Откат публикации"
+    "Возврат версии"
   ]);
 
   const PATTERNS = [
@@ -151,20 +151,20 @@
       make: (m, l) => l === "ro" ? `Texte: ${m[1]} chei în trei limbi` : `Copy: ${m[1]} keys in three languages`
     },
     {
-      re: /^Публикация: снимок #(\d+)$/,
-      make: (m, l) => l === "ro" ? `Publicare: versiunea #${m[1]}` : `Publishing: snapshot #${m[1]}`
+      re: /^Публикация: версия #(\d+)$/,
+      make: (m, l) => l === "ro" ? `Publicare: versiunea #${m[1]}` : `Publishing: version #${m[1]}`
     },
     {
-      re: /^снимок #(\d+)$/,
-      make: (m, l) => l === "ro" ? `versiunea #${m[1]}` : `snapshot #${m[1]}`
+      re: /^версия #(\d+)$/,
+      make: (m, l) => l === "ro" ? `versiunea #${m[1]}` : `version #${m[1]}`
     },
     {
-      re: /^К снимку #(\d+)$/,
-      make: (m, l) => l === "ro" ? `La versiunea #${m[1]}` : `To snapshot #${m[1]}`
+      re: /^К версии #(\d+)$/,
+      make: (m, l) => l === "ro" ? `La versiunea #${m[1]}` : `To version #${m[1]}`
     },
     {
-      re: /^к снимку #(\d+)$/,
-      make: (m, l) => l === "ro" ? `la versiunea #${m[1]}` : `to snapshot #${m[1]}`
+      re: /^к версии #(\d+)$/,
+      make: (m, l) => l === "ro" ? `la versiunea #${m[1]}` : `to version #${m[1]}`
     },
     {
       re: /^Режим: (сразу на сайте|черновик, потом публикация)\.$/,
@@ -176,19 +176,19 @@
       }
     },
     {
-      re: /^Последняя публикация: (сегодня, \d{2}:\d{2}) · снимок #(\d+)\.$/,
+      re: /^Последняя публикация: (сегодня, \d{2}:\d{2}) · версия #(\d+)\.$/,
       make: (m, l) => {
         const when = l === "ro" ? m[1].replace("сегодня", "azi") : m[1].replace("сегодня", "today");
         return l === "ro"
           ? `Ultima publicare: ${when} · versiunea #${m[2]}.`
-          : `Last publish: ${when} · snapshot #${m[2]}.`;
+          : `Last publish: ${when} · version #${m[2]}.`;
       }
     },
     {
-      re: /^Откат выполнен: сайт вернулся к снимку #(\d+)\.$/,
+      re: /^Возврат выполнен: сайт вернулся к версии #(\d+)\.$/,
       make: (m, l) => l === "ro"
         ? `Revenire efectuată: site-ul a revenit la versiunea #${m[1]}.`
-        : `Rollback done: the site is back on snapshot #${m[1]}.`
+        : `Rollback done: the site is back on version #${m[1]}.`
     },
     {
       re: /^Демо-версия: (.+) будет работать в полном кабинете\.$/,
@@ -272,7 +272,7 @@
   }
 
   const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "TEXTAREA"]);
-  const ATTRS = ["placeholder", "aria-label", "title", "alt"];
+  const ATTRS = ["placeholder", "aria-label", "title", "alt", "label"];
 
   function isInsideSwitch(element) {
     return Boolean(element && element.closest && element.closest(".lang-switch"));

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Prata&family=Unbounded:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="assets/cabinet.css?v=20261209-5">
+<link rel="stylesheet" href="assets/cabinet.css?v=20261209-10">
 <link rel="stylesheet" href="assets/motion.css?v=20261209-6">
 </head>
 <body>
@@ -39,7 +39,7 @@
         <div class="hero-copy">
           <span class="eyebrow">Личный кабинет · интерактивное демо</span>
           <h1>Сайт меняется без программиста.</h1>
-          <p class="hero-lede">Меню, цены, фото, тексты, акции и заказы — в одном кабинете. Внутри можно войти, изменить позицию, перевести её на румынский и английский, опубликовать и откатить. Сделано по логике реального проекта кабинета.</p>
+          <p class="hero-lede">Меню, цены, фото, тексты, акции и заказы — в одном кабинете. Внутри можно войти, изменить позицию, перевести её на румынский и английский, опубликовать и вернуть прошлую версию. Сделано по логике реального проекта кабинета.</p>
           <div class="hero-actions">
             <a class="btn" href="#cabinet">Войти в демо</a>
             <a class="btn btn-ghost" href="#inside">Что внутри</a>
@@ -59,7 +59,7 @@
             <div class="row"><dt>Тексты</dt><dd>правка страниц сайта</dd></div>
             <div class="row"><dt>Акции</dt><dd>типы, сроки, приоритет</dd></div>
             <div class="row"><dt>Публикация</dt><dd>сразу или черновик</dd></div>
-            <div class="row"><dt>История</dt><dd>снимки и откат</dd></div>
+            <div class="row"><dt>История</dt><dd>версии и возврат</dd></div>
             <div class="row"><dt>Заказы</dt><dd>Telegram и журнал</dd></div>
           </dl>
         </aside>
@@ -134,19 +134,74 @@
 
         <div class="app-layout">
           <aside class="app-sidebar">
+            <svg class="nav-sprite" aria-hidden="true" focusable="false">
+              <symbol id="ico-overview" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"></rect>
+              </symbol>
+              <symbol id="ico-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 5h10M7 10h10M7 15h10"></path>
+                <path d="M3.5 5h.01M3.5 10h.01M3.5 15h.01"></path>
+              </symbol>
+              <symbol id="ico-media" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="14" height="12" rx="1.5"></rect>
+                <circle cx="7.5" cy="8.5" r="1.2"></circle>
+                <path d="m4.5 15 4-4.5 3 3 2.5-2.5 2.5 4"></path>
+              </symbol>
+              <symbol id="ico-content" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5h12M4 9h12M4 13h8M4 17h6"></path>
+              </symbol>
+              <symbol id="ico-contacts" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="7" r="3"></circle>
+                <path d="M4 17c0-3 2.7-5 6-5s6 2 6 5"></path>
+              </symbol>
+              <symbol id="ico-promos" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5V4.5A1.5 1.5 0 0 1 4.5 3h6L17 9.5 10.5 16 3 10.5Z"></path>
+                <circle cx="7" cy="7" r="1.2"></circle>
+              </symbol>
+              <symbol id="ico-orders" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 7h10l-1 10H6L5 7Z"></path>
+                <path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path>
+              </symbol>
+              <symbol id="ico-publish" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13V4M6.5 7.5 10 4l3.5 3.5"></path>
+                <path d="M4 13v3h12v-3"></path>
+              </symbol>
+              <symbol id="ico-journal" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="6.5"></circle>
+                <path d="M10 6.5V10l2.5 1.5"></path>
+              </symbol>
+              <symbol id="ico-settings" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="2.5"></circle>
+                <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"></path>
+              </symbol>
+            </svg>
             <nav class="app-nav" id="app-nav" aria-label="Разделы кабинета">
-              <button type="button" data-tab="overview" class="active">Обзор</button>
-              <button type="button" data-tab="publish">Публикация</button>
-              <button type="button" data-tab="menu">Меню</button>
-              <button type="button" data-tab="promos">Акции</button>
-              <button type="button" data-tab="media">Фото</button>
-              <button type="button" data-tab="content">Тексты</button>
-              <button type="button" data-tab="site">Сайт</button>
-              <button type="button" data-tab="contacts">Контакты</button>
-              <button type="button" data-tab="orders">Заказы</button>
-              <button type="button" data-tab="settings">Настройки</button>
-              <button type="button" data-tab="journal">Журнал</button>
+              <span class="app-nav-group">Ваш сайт</span>
+              <button type="button" data-tab="overview" class="active"><svg class="nav-ico" aria-hidden="true"><use href="#ico-overview"></use></svg><span class="nav-label">Обзор</span></button>
+              <button type="button" data-tab="menu"><svg class="nav-ico" aria-hidden="true"><use href="#ico-menu"></use></svg><span class="nav-label">Меню и цены</span></button>
+              <button type="button" data-tab="media"><svg class="nav-ico" aria-hidden="true"><use href="#ico-media"></use></svg><span class="nav-label">Фото</span></button>
+              <button type="button" data-tab="content"><svg class="nav-ico" aria-hidden="true"><use href="#ico-content"></use></svg><span class="nav-label">Тексты</span></button>
+              <button type="button" data-tab="contacts"><svg class="nav-ico" aria-hidden="true"><use href="#ico-contacts"></use></svg><span class="nav-label">Контакты</span></button>
+              <span class="app-nav-group">Продажи</span>
+              <button type="button" data-tab="promos"><svg class="nav-ico" aria-hidden="true"><use href="#ico-promos"></use></svg><span class="nav-label">Акции</span></button>
+              <button type="button" data-tab="orders"><svg class="nav-ico" aria-hidden="true"><use href="#ico-orders"></use></svg><span class="nav-label">Заказы</span></button>
+              <span class="app-nav-group">Служебное</span>
+              <button type="button" data-tab="publish"><svg class="nav-ico" aria-hidden="true"><use href="#ico-publish"></use></svg><span class="nav-label">Публикация</span></button>
+              <button type="button" data-tab="journal"><svg class="nav-ico" aria-hidden="true"><use href="#ico-journal"></use></svg><span class="nav-label">История действий</span></button>
+              <button type="button" data-tab="settings"><svg class="nav-ico" aria-hidden="true"><use href="#ico-settings"></use></svg><span class="nav-label">Настройки</span></button>
             </nav>
+            <div class="app-nav-mobile">
+              <button class="app-nav-trigger" type="button" id="mobile-nav-trigger" aria-expanded="false" aria-controls="app-nav">
+                <span class="app-nav-trigger-copy">
+                  <span class="app-nav-trigger-label">Раздел</span>
+                  <span class="app-nav-trigger-value" id="mobile-nav-value">Обзор</span>
+                </span>
+                <svg class="app-nav-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"></path></svg>
+              </button>
+            </div>
             <div class="app-side-note">
               <span class="mono">Демо</span>
               <p>Меню, тексты и публикация работают. ИИ-перевод — отдельная опция: в демо кнопка показывает условия подключения, сам перевод не выполняется.</p>
@@ -162,20 +217,40 @@
                   <h2>Добрый день, владелец</h2>
                   <p>Коротко о том, что происходит с сайтом.</p>
                 </div>
-                <button class="btn" type="button" data-goto="menu">Изменить меню</button>
               </div>
+              <article class="card start-card">
+                <div class="card-head"><h3>С чего начать</h3><span class="badge info">демо за 3 шага</span></div>
+                <ol class="start-steps">
+                  <li class="start-step">
+                    <span class="mono">01</span>
+                    <div><strong>Откройте «Меню и цены»</strong><p>Измените цену, название или фото любой позиции.</p></div>
+                    <button class="btn small" type="button" data-goto="menu">Открыть меню</button>
+                  </li>
+                  <li class="start-step">
+                    <span class="mono">02</span>
+                    <div><strong>Измените цену</strong><p>Выберите позицию в таблице — редактор откроется справа.</p></div>
+                    <button class="btn small" type="button" data-goto="menu" data-focus="item-price">Изменить цену</button>
+                  </li>
+                  <li class="start-step">
+                    <span class="mono">03</span>
+                    <div><strong>Сохраните и опубликуйте</strong><p>Изменение сразу появится на сайте или останется черновиком.</p></div>
+                    <button class="btn small" type="button" data-goto="publish">Опубликовать</button>
+                  </li>
+                </ol>
+                <div class="row-actions"><span class="muted small">Хотите увидеть результат глазами гостя?</span><button class="link" type="button" data-preview>Открыть предпросмотр</button></div>
+              </article>
               <div class="stat-grid">
                 <article class="stat-card"><span>Позиций в меню</span><strong data-count="109">0</strong><small>видимых / всего</small></article>
                 <article class="stat-card"><span>Категории</span><strong data-count="12">0</strong><small>разделов</small></article>
                 <article class="stat-card"><span>Акции сейчас</span><strong data-count="3">0</strong><small>активных</small></article>
-                <article class="stat-card"><span>Фото</span><strong data-count="87">0</strong><small>в медиатеке</small></article>
+                <article class="stat-card"><span>Фото</span><strong data-count="87">0</strong><small>всего</small></article>
                 <article class="stat-card"><span>Заказы за 7 дней</span><strong data-count="24">0</strong><small>на сайте</small></article>
                 <article class="stat-card"><span>Просмотры</span><strong data-count="1284">0</strong><small>за 7 дней</small></article>
               </div>
               <div class="panel-grid">
                 <article class="card">
                   <div class="card-head"><h3>Публикация</h3><span class="badge ok" id="overview-status">Опубликовано</span></div>
-                  <p id="overview-publish-text">Последняя публикация: сегодня, 14:10 · снимок #42.</p>
+                  <p id="overview-publish-text">Последняя публикация: сегодня, 14:10 · версия #42.</p>
                   <p class="muted" id="overview-mode">Режим: сразу на сайте.</p>
                   <div class="row-actions">
                     <button class="btn small" type="button" data-goto="publish">Открыть «Публикацию»</button>
@@ -188,7 +263,7 @@
                 </article>
               </div>
               <article class="card">
-                <div class="card-head"><h3>Последние действия</h3><button class="link" type="button" data-goto="journal">Весь журнал →</button></div>
+                <div class="card-head"><h3>Последние действия</h3><button class="link" type="button" data-goto="journal">Вся история →</button></div>
                 <ul class="activity-list" id="overview-actions"></ul>
               </article>
             </section>
@@ -198,7 +273,7 @@
                 <div>
                   <span class="kicker">Публикация</span>
                   <h2>Что видят гости</h2>
-                  <p>Сайт читает только опубликованный снимок. Черновик не может попасть к гостю.</p>
+                  <p>Сайт читает только опубликованную версию. Черновик не может попасть к гостю.</p>
                 </div>
               </div>
               <article class="card">
@@ -220,14 +295,14 @@
                 </div>
               </article>
               <article class="card">
-                <div class="card-head"><h3>История публикаций</h3><span class="muted">последние 50 снимков</span></div>
+                <div class="card-head"><h3>История публикаций</h3><span class="muted">последние 50 версий</span></div>
                 <div class="table-wrap">
                   <table class="table">
-                    <thead><tr><th>Снимок</th><th>Время</th><th>Тип</th><th>Что</th><th>Автор</th><th></th></tr></thead>
+                    <thead><tr><th>Версия</th><th>Время</th><th>Тип</th><th>Что</th><th>Автор</th><th></th></tr></thead>
                     <tbody id="history-body"></tbody>
                   </table>
                 </div>
-                <p class="muted small">Откат сначала сохраняет текущие правки отдельным снимком — их можно вернуть.</p>
+                <p class="muted small">Возврат версии сначала сохраняет текущие правки отдельной версией — их можно восстановить.</p>
               </article>
             </section>
 
@@ -247,7 +322,7 @@
               </div>
               <div class="table-wrap">
                 <table class="table menu-table">
-                  <thead><tr><th>Фото</th><th>Название</th><th>Категория</th><th>Цена</th><th>Glovo</th><th>Статус</th></tr></thead>
+                  <thead><tr><th>Фото</th><th>Название</th><th>Категория</th><th>Цена</th><th>Статус</th></tr></thead>
                   <tbody id="menu-body"></tbody>
                 </table>
               </div>
@@ -261,7 +336,6 @@
                   <div class="editor-top">
                     <div class="field"><label for="item-category">Категория</label><select id="item-category"></select></div>
                     <div class="field"><label for="item-price">Цена, лей</label><input id="item-price" type="number" min="0" step="1"></div>
-                    <div class="field"><label for="item-glovo">Цена в Glovo</label><input id="item-glovo" type="number" min="0" step="1" placeholder="пусто — не показывать"></div>
                     <label class="switch"><input id="item-visible" type="checkbox"><span>Показывать на сайте</span></label>
                   </div>
                   <div class="photo-row">
@@ -306,7 +380,7 @@
                 <div>
                   <span class="kicker">Акции</span>
                   <h2>Акции и сроки</h2>
-                  <p>Тип, даты, приоритет и перевод. Акция с будущей датой включается сама по часам Europe/Chisinau.</p>
+                  <p>Тип, даты, приоритет и перевод. Акция с будущей датой включается сама — по местному времени.</p>
                 </div>
                 <button class="btn" type="button" id="add-promo">Создать акцию</button>
               </div>
@@ -326,8 +400,8 @@
               <div class="panel-head">
                 <div>
                   <span class="kicker">Фото</span>
-                  <h2>Медиатека и кадры</h2>
-                  <p>Загрузка с телефона, отдельный кадр для меню, первого экрана, стены и акций.</p>
+                  <h2>Фото и кадры</h2>
+                  <p>Загрузка с телефона, отдельный кадр для меню, первого экрана и акций.</p>
                 </div>
                 <button class="btn" type="button" id="upload-photo">Загрузить фото</button>
               </div>
@@ -345,7 +419,6 @@
                   <div class="crop-tabs" id="crop-tabs" role="tablist" aria-label="Форматы кадра">
                     <button type="button" data-crop="square" class="active" role="tab" aria-selected="true">Меню 1:1</button>
                     <button type="button" data-crop="hero" role="tab" aria-selected="false">Первый экран 1:1</button>
-                    <button type="button" data-crop="wall" role="tab" aria-selected="false">Стена 4:3</button>
                     <button type="button" data-crop="wide" role="tab" aria-selected="false">Акции 16:9</button>
                   </div>
                   <div class="crop-stage" id="crop-stage"><div class="crop-image" id="crop-image"></div></div>
@@ -381,50 +454,12 @@
               </div>
             </section>
 
-            <section class="panel" data-panel="site" hidden>
-              <div class="panel-head">
-                <div>
-                  <span class="kicker">Сайт</span>
-                  <h2>Структура главной</h2>
-                  <p>Фото первого экрана, преимущества и стена. Длинные тексты правятся в разделе «Тексты».</p>
-                </div>
-                <button class="btn" type="button" id="save-site" data-demo-only="сохранение сайта">Сохранить</button>
-              </div>
-              <div class="panel-grid">
-                <article class="card">
-                  <div class="card-head"><h3>Первый экран</h3><span class="badge info">фото + плашка</span></div>
-                  <p class="muted small">Заголовок и подзаголовок — в разделе «Тексты». Здесь выбирается фото и плашка.</p>
-                  <div class="photo-row">
-                    <span class="field-label">Фото первого экрана</span>
-                    <div class="swatches">
-                      <span class="swatch active" style="background:#d9a066"></span>
-                      <span class="swatch" style="background:#c98a5e"></span>
-                      <span class="swatch" style="background:#d4a373"></span>
-                      <span class="swatch" style="background:#e2c079"></span>
-                    </div>
-                  </div>
-                  <div class="field"><label>Плашка</label><input id="site-hero-badge" type="text" value="Сеты · от 190 лей"></div>
-                </article>
-                <article class="card">
-                  <div class="card-head"><h3>Преимущества</h3></div>
-                  <div class="field"><label>Рейтинг Google</label><input id="site-rating" type="text" value="4.4 · 78 оценок"></div>
-                  <div class="field"><label>Доставка</label><input id="site-delivery" type="text" value="45 минут по Бельцам"></div>
-                  <div class="field"><label>Часы</label><input id="site-hours" type="text" value="Ежедневно 10:00–21:30"></div>
-                </article>
-                <article class="card card--wide">
-                  <div class="card-head"><h3>Стена фото</h3><span class="badge" id="wall-count">16 фото</span></div>
-                  <p class="muted">От 4 до 24 фото, кратно четырём. На телефоне — две колонки.</p>
-                  <div class="wall-preview" id="wall-preview"></div>
-                </article>
-              </div>
-            </section>
-
             <section class="panel" data-panel="contacts" hidden>
               <div class="panel-head">
                 <div>
                   <span class="kicker">Контакты</span>
                   <h2>Контакты и доставка</h2>
-                  <p>Телефон, адрес, часы, соцсети и порог бесплатной доставки.</p>
+                  <p>Телефон, адрес, часы, доставка, соцсети и рейтинг.</p>
                 </div>
                 <button class="btn" type="button" id="save-contacts">Сохранить</button>
               </div>
@@ -433,6 +468,8 @@
                   <div class="field"><label>Телефон</label><input id="contact-phone" type="tel" value="+373 79 903 033"></div>
                   <div class="field"><label>Адрес</label><input id="contact-address" type="text" value="ул. Пушкина, 8, Бельцы"></div>
                   <div class="field"><label>Часы</label><input id="contact-hours" type="text" value="Ежедневно 10:00–21:30"></div>
+                  <div class="field"><label>Время доставки</label><input id="contact-delivery" type="text" value="45 минут по Бельцам"></div>
+                  <div class="field"><label>Рейтинг Google</label><input id="contact-rating" type="text" value="4.4 · 78 оценок"></div>
                   <div class="field"><label>Instagram</label><input id="contact-instagram" type="text" value="@sakura.md"></div>
                   <div class="field"><label>Facebook</label><input id="contact-facebook" type="text" value="Sakura Bălți"></div>
                   <div class="field"><label>TikTok</label><input id="contact-tiktok" type="text" value="@sakura.md"></div>
@@ -461,7 +498,7 @@
                 <article class="card">
                   <div class="card-head"><h3>Telegram</h3><span class="badge ok">бот подключён</span></div>
                   <p>Заказы приходят в общий чат заведения. Получателей можно добавить.</p>
-                  <p class="muted small">Токен и chat_id хранятся только на сервере и в кабинете не показываются.</p>
+                  <p class="muted small">Доступ к боту хранится только на сервере и в кабинете не показывается.</p>
                 </article>
               </div>
               <article class="card">
@@ -472,7 +509,7 @@
                     <tbody id="orders-body"></tbody>
                   </table>
                 </div>
-                <p class="muted small">Заказы не хранятся в базе: журнал append-only, 30 дней. Цены пересчитывает сервер по опубликованному снимку.</p>
+                <p class="muted small">Заказы не хранятся в базе: журнал только дополняется, 30 дней. Цены считаются по опубликованной версии сайта.</p>
               </article>
             </section>
 
@@ -481,7 +518,7 @@
                 <div>
                   <span class="kicker">Настройки</span>
                   <h2>Доступ и режим</h2>
-                  <p>Режим публикации, пароль, 2FA и резервная копия.</p>
+                  <p>Режим публикации, пароль, защита входа и резервная копия.</p>
                 </div>
               </div>
               <div class="panel-grid settings-grid">
@@ -494,16 +531,16 @@
                   <p class="muted small">В режиме «Черновик» правки ждут кнопки «Опубликовать».</p>
                 </article>
                 <article class="card">
-                  <div class="card-head"><h3>Безопасность</h3><span class="badge ok">scrypt</span></div>
+                  <div class="card-head"><h3>Безопасность</h3><span class="badge ok">защищённый вход</span></div>
                   <div class="field"><label>Текущий пароль</label><input id="password-current" type="password" autocomplete="current-password"></div>
                   <div class="field"><label>Новый пароль <span class="optional">не короче 12 символов</span></label><input id="password-new" type="password" autocomplete="new-password"></div>
                   <button class="btn small" type="button" id="change-password">Сменить пароль</button>
-                  <label class="switch"><input id="totp" type="checkbox"><span>Двухфакторный вход</span></label>
+                  <label class="switch"><input id="totp" type="checkbox"><span>Дополнительная защита входа</span></label>
                   <p class="muted small">Пароль сбрасывается командой на сервере, в кабинете не показывается.</p>
                 </article>
                 <article class="card">
                   <div class="card-head"><h3>Резервная копия</h3></div>
-                  <p>JSON с настройками, меню, акциями и текстами. Файлы фото в копию не входят.</p>
+                  <p>Файл с настройками, меню, акциями и текстами. Фотографии в копию не входят.</p>
                   <button class="btn ghost" type="button" id="backup-btn">Скачать копию</button>
                   <p class="muted small">Демо-копия скачивается в браузере и никуда не отправляется.</p>
                 </article>
@@ -513,9 +550,9 @@
             <section class="panel" data-panel="journal" hidden>
               <div class="panel-head">
                 <div>
-                  <span class="kicker">Журнал</span>
+                  <span class="kicker">История действий</span>
                   <h2>История действий</h2>
-                  <p>Кто и что изменил. Публикации и откаты тоже попадают сюда.</p>
+                  <p>Кто и что изменил. Публикации и возвраты версий тоже попадают сюда.</p>
                 </div>
               </div>
               <article class="card">
@@ -539,15 +576,15 @@
         <span class="num">02 / как работает</span>
         <div>
           <h2>Шесть шагов</h2>
-          <p>Логика взята из реального проекта кабинета: рабочие таблицы, снимок публикации, проверка переводов и журнал.</p>
+          <p>Логика взята из реального проекта кабинета: рабочие таблицы, версия публикации, проверка переводов и история действий.</p>
         </div>
       </div>
       <div class="how-steps">
         <article class="how-step"><span class="num">01</span><h3>Вход</h3><p>Логин и пароль, 5 попыток на 15 минут, 2FA по желанию, сессия на 30 дней.</p></article>
-        <article class="how-step"><span class="num">02</span><h3>Меню</h3><p>Категории, цены, Glovo-цена, фото, видимость и три языка в одной карточке.</p></article>
+        <article class="how-step"><span class="num">02</span><h3>Меню</h3><p>Категории, цены, фото, видимость и три языка в одной карточке.</p></article>
         <article class="how-step"><span class="num">03</span><h3>ИИ-перевод</h3><p>DeepSeek переводит RU → RO/EN по кнопке. Названия блюд остаются, составы и тексты переводятся.</p></article>
-        <article class="how-step"><span class="num">04</span><h3>Публикация</h3><p>Сразу на сайте или черновик. Сайт читает только опубликованный снимок.</p></article>
-        <article class="how-step"><span class="num">05</span><h3>История</h3><p>Последние 50 снимков. Перед откатом текущие правки сохраняются отдельно.</p></article>
+        <article class="how-step"><span class="num">04</span><h3>Публикация</h3><p>Сразу на сайте или черновик. Сайт читает только опубликованную версию.</p></article>
+        <article class="how-step"><span class="num">05</span><h3>История</h3><p>Последние 50 версий. Перед возвратом текущие правки сохраняются отдельно.</p></article>
         <article class="how-step"><span class="num">06</span><h3>Заказы</h3><p>Telegram-чат заведения, журнал 30 дней, настройка окна приёма.</p></article>
       </div>
     </div>
@@ -607,12 +644,12 @@
         </div>
       </div>
       <div class="feature-grid">
-        <article class="feature-card"><span class="mono">01</span><h3>Меню и цены</h3><p>Категории, позиции, Glovo-цена, видимость, сортировка по цене, массовое удаление.</p></article>
+        <article class="feature-card"><span class="mono">01</span><h3>Меню и цены</h3><p>Категории, позиции, видимость, сортировка по цене, массовое удаление.</p></article>
         <article class="feature-card"><span class="mono">02</span><h3>Три языка</h3><p>RU / RO / EN в одной карточке. Перевод RU → RO/EN через DeepSeek, ручная правка.</p></article>
         <article class="feature-card"><span class="mono">03</span><h3>Публикация</h3><p>Сразу на сайте или черновик. Проверка полноты переводов и предпросмотр.</p></article>
-        <article class="feature-card"><span class="mono">04</span><h3>История</h3><p>Снимки публикаций, откат, страховочная копия текущих правок.</p></article>
-        <article class="feature-card"><span class="mono">05</span><h3>Фото</h3><p>Медиатека, загрузка с телефона, отдельный кадр для меню, hero, стены и акций.</p></article>
-        <article class="feature-card"><span class="mono">06</span><h3>Тексты</h3><p>Редактор страниц сайта: hero, «О кафе», футер, метаданные и подписи.</p></article>
+        <article class="feature-card"><span class="mono">04</span><h3>История</h3><p>Версии публикаций, возврат, страховочная копия текущих правок.</p></article>
+        <article class="feature-card"><span class="mono">05</span><h3>Фото</h3><p>Фотографии, загрузка с телефона, отдельный кадр для меню и акций.</p></article>
+        <article class="feature-card"><span class="mono">06</span><h3>Тексты</h3><p>Редактор страниц сайта: первый экран, «О кафе», футер, метаданные и подписи.</p></article>
         <article class="feature-card"><span class="mono">07</span><h3>Акции</h3><p>Типы, сроки, приоритет, «Крупная», архив, привязка к позициям и категориям.</p></article>
         <article class="feature-card"><span class="mono">08</span><h3>Заказы</h3><p>Корзина, доставка и самовывоз, Telegram-чат, журнал 30 дней, окно приёма.</p></article>
         <article class="feature-card"><span class="mono">09</span><h3>Безопасность</h3><p>Scrypt, httpOnly-сессия, лимит входа, Origin-проверка, 2FA, noindex.</p></article>
@@ -700,11 +737,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/cabinet.js?v=20261209-5" defer></script>
+<script src="assets/cabinet.js?v=20261209-8" defer></script>
 <script src="assets/motion.js?v=20261209-4" defer></script>
 <script src="assets/i18n-common.js?v=20261209-1" defer></script>
-<script src="assets/i18n-cabinet.js?v=20261209-1" defer></script>
-<script src="assets/i18n-cabinet-extra.js?v=20261209-1" defer></script>
-<script src="assets/i18n.js?v=20261209-1" defer></script>
+<script src="assets/i18n-cabinet.js?v=20261209-3" defer></script>
+<script src="assets/i18n-cabinet-extra.js?v=20261209-3" defer></script>
+<script src="assets/i18n.js?v=20261209-3" defer></script>
 </body>
 </html>
