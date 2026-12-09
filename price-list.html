@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Прайс-лист Мастерской</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@400;500;700;900&display=swap">
+<style>
+/* Paper and ultramarine: a printed price sheet with hairline rules,
+   dotted leaders and tabular numerals. */
+
+:root {
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --bg: #e9ebe4;
+  --surface: #f3f4ee;
+  --wash: #e1e4db;
+  --fg: #151713;
+  --muted: #5f655b;
+  --line: #c7cbc0;
+  --accent: #2f3fe0;
+  --accent-ink: #ffffff;
+  --accent-soft: #dfe3ff;
+  --stamp: #a83a2b;
+  --feat-bg: #2f3fe0;
+  --feat-fg: #ffffff;
+  --ink-band: #151713;
+  --ink-band-fg: #e9ebe4;
+  --grain: .035;
+
+  --maxw: 1180px;
+  --radius: 2px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141613;
+    --surface: #1c1f1a;
+    --wash: #22261f;
+    --fg: #eceee6;
+    --muted: #a2a79b;
+    --line: #343930;
+    --accent: #8b93ff;
+    --accent-ink: #0e100d;
+    --accent-soft: #23264a;
+    --stamp: #d9735f;
+    --feat-bg: #2b3170;
+    --feat-fg: #eceee6;
+    --ink-band: #23264a;
+    --ink-band-fg: #eceee6;
+    --grain: .05;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141613;
+  --surface: #1c1f1a;
+  --wash: #22261f;
+  --fg: #eceee6;
+  --muted: #a2a79b;
+  --line: #343930;
+  --accent: #8b93ff;
+  --accent-ink: #0e100d;
+  --accent-soft: #23264a;
+  --stamp: #d9735f;
+  --feat-bg: #2b3170;
+  --feat-fg: #eceee6;
+  --ink-band: #23264a;
+  --ink-band-fg: #eceee6;
+  --grain: .05;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3rem, 10vw, 6.2rem);
+  line-height: .86;
+  letter-spacing: -.055em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.05rem;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sheet {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+  flex: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Masthead */
+
+.masthead {
+  padding-top: 1.2rem;
+}
+
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: .18rem;
+  line-height: 1;
+}
+
+.brand strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.brand span {
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doc-no {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+.mast-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
+}
+
+.mast-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.3rem;
+  min-width: 0;
+}
+
+.lede {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: clamp(.98rem, 1.3vw, 1.1rem);
+  text-wrap: pretty;
+}
+
+.stamp {
+  margin-top: .2rem;
+  padding: .5rem .75rem;
+  border: 2px solid var(--stamp);
+  outline: 1px solid var(--stamp);
+  outline-offset: 3px;
+  color: var(--stamp);
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  line-height: 1.4;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  opacity: .92;
+}
+
+/* Index card */
+
+.facts {
+  position: relative;
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.punch {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.punch::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.facts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-right: 1.4rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts-head .mono {
+  font-size: .56rem;
+}
+
+.card-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--accent);
+}
+
+.facts dl {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  margin: .8rem 0 0;
+}
+
+.facts dl > div {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  gap: .7rem;
+  padding-bottom: .58rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dl > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.facts dt {
+  padding-top: .1rem;
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.4;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Contents */
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.2rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.contents a {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.contents a:hover {
+  color: var(--accent);
+}
+
+/* Sections */
+
+.section {
+  padding-block: clamp(2.8rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+  margin-bottom: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.section-head .num {
+  padding-top: .45rem;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+
+.section-head p {
+  max-width: 62ch;
+  margin-top: .7rem;
+  color: var(--muted);
+  font-size: .94rem;
+  text-wrap: pretty;
+}
+
+/* Lines and prices */
+
+.lines {
+  border-top: 1px solid var(--line);
+}
+
+.line {
+  min-width: 0;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.line-top {
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+}
+
+.line-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+.leader {
+  flex: 1 1 1.5rem;
+  min-width: 1.5rem;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(-.3em);
+}
+
+.line-price {
+  flex: none;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.line-price small {
+  display: block;
+  font-size: .56rem;
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: var(--muted);
+  text-align: right;
+}
+
+.line-desc {
+  max-width: 75ch;
+  margin-top: .28rem;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .9rem;
+  margin: .55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticks li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.ticks li::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.ticks.column {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .28rem;
+}
+
+.ticks.column li {
+  font-size: .79rem;
+}
+
+.dashes {
+  display: grid;
+  gap: .22rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashes li {
+  display: flex;
+  gap: .45rem;
+  font-size: .77rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.dashes li::before {
+  content: "–";
+  flex: none;
+  color: var(--muted);
+}
+
+.note {
+  max-width: 76ch;
+  margin-top: 1.1rem;
+  padding-top: .7rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: .79rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Modules */
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.module {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.module-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.module-head h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tag {
+  flex: none;
+  padding: .15rem .35rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: .54rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.price-big {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-big span {
+  margin-left: .25rem;
+  font-size: .6rem;
+  letter-spacing: .07em;
+  color: var(--muted);
+}
+
+.price-sub {
+  margin-top: -.4rem;
+  font-family: var(--font-mono);
+  font-size: .59rem;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.list-label {
+  display: block;
+  margin-bottom: .32rem;
+  font-family: var(--font-mono);
+  font-size: .54rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.module .note {
+  margin-top: auto;
+}
+
+/* Bundles */
+
+.bundles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.bundle {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.bundle-tag {
+  font-family: var(--font-mono);
+  font-size: .54rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bundle h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.bundle-desc {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.bundle-price {
+  margin-top: auto;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+}
+
+.bundle-price strong {
+  font-size: 1.35rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.bundle-price > span {
+  margin-left: .15rem;
+  font-size: .6rem;
+  color: var(--muted);
+}
+
+.bundle-price small {
+  display: block;
+  margin-top: .28rem;
+  font-size: .6rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.bundle.featured {
+  border-color: var(--feat-bg);
+  background: var(--feat-bg);
+  color: var(--feat-fg);
+}
+
+.bundle.featured h3,
+.bundle.featured .bundle-price strong {
+  color: var(--feat-fg);
+}
+
+.bundle.featured .bundle-tag,
+.bundle.featured .bundle-desc,
+.bundle.featured .ticks li,
+.bundle.featured .bundle-price > span,
+.bundle.featured .bundle-price small {
+  color: var(--feat-fg);
+  opacity: .78;
+}
+
+.bundle.featured .ticks li::before {
+  background: var(--feat-fg);
+  opacity: .85;
+}
+
+.bundle.featured .bundle-price {
+  border-top-color: var(--feat-fg);
+}
+
+/* Standalone services */
+
+.lines-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.lines-grid > div {
+  min-width: 0;
+}
+
+.lines-grid > div + div {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 761px) {
+  .lines-grid > div + div {
+    border-top: 0;
+  }
+}
+
+/* Support */
+
+.support {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.support-card {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.support-card .price-big {
+  font-size: 1.5rem;
+}
+
+.support-card .note {
+  margin-top: auto;
+}
+
+/* Terms */
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.term {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.term h3 {
+  margin-bottom: .45rem;
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.term p {
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Receipt */
+
+.receipt {
+  max-width: 620px;
+  margin-top: 1.2rem;
+  padding: 1.3rem 1.3rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+}
+
+.receipt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.receipt-head .mono {
+  font-size: .56rem;
+}
+
+.receipt-head h3 {
+  margin-top: .22rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.receipt-date {
+  flex: none;
+  font-size: .58rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.receipt-sub {
+  margin: .6rem 0 .3rem;
+  font-size: .64rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.receipt-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem 0;
+  border-bottom: 1px dotted var(--line);
+  font-size: .77rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-row span:last-child {
+  flex: none;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.receipt-row.total {
+  border-bottom: 1px solid var(--line);
+  font-size: .87rem;
+  font-weight: 500;
+}
+
+.receipt-note {
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: .66rem;
+  line-height: 1.5;
+}
+
+.barcode {
+  height: 30px;
+  margin-top: 1rem;
+  background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 2px 5px, var(--fg) 5px 6px, transparent 6px 11px, var(--fg) 11px 14px, transparent 14px 18px);
+  opacity: .6;
+}
+
+/* CTA */
+
+.cta-section {
+  border-top: 1px solid var(--line);
+}
+
+.cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  background: var(--ink-band);
+  color: var(--ink-band-fg);
+}
+
+.cta .eyebrow {
+  color: var(--ink-band-fg);
+  opacity: .66;
+}
+
+.cta .eyebrow::before {
+  background: var(--ink-band-fg);
+}
+
+.cta h2 {
+  margin-top: .8rem;
+  color: var(--ink-band-fg);
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+}
+
+.cta p {
+  max-width: 46ch;
+  margin-top: .8rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  opacity: .76;
+  text-wrap: pretty;
+}
+
+.contact-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+}
+
+.contact-lines a,
+.contact-lines span {
+  color: var(--ink-band-fg);
+  text-decoration: none;
+  padding-bottom: .12rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.contact-lines .quiet {
+  border-bottom: 0;
+  opacity: .62;
+}
+
+/* Footer */
+
+.footer {
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.foot-note {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .66rem;
+  line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .mast-grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .modules,
+  .bundles {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 760px) {
+  .lines-grid,
+  .support,
+  .cta,
+  .terms {
+    grid-template-columns: 1fr;
+  }
+
+  .lines-grid > div + div {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+
+  .section-head .num {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .leader {
+    display: none;
+  }
+
+  .line-top {
+    justify-content: space-between;
+  }
+
+  .line-name {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .contents a {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <header class="masthead" id="top">
+    <div class="mast-top">
+      <div class="brand">
+        <strong>МАСТЕРСКАЯ</strong>
+        <span>сайты для бизнеса · бельцы</span>
+      </div>
+      <span class="doc-no">Прайс-лист · 08.12.2026</span>
+    </div>
+
+    <div class="mast-grid">
+      <div class="mast-copy">
+        <span class="eyebrow">Цены на 2026 год</span>
+        <h1>Прайс-лист</h1>
+        <p class="lede">Понятные цены на сайты, личный кабинет, приём заказов и поддержку. В каждой строке видно, что входит, сколько стоит и сколько времени займёт.</p>
+        <div class="stamp">Специальные цены · первые три клиента</div>
+      </div>
+
+      <aside class="facts" aria-label="Коротко о предложении">
+        <span class="punch" aria-hidden="true"></span>
+        <div class="facts-head">
+          <span class="mono">Карточка предложения</span>
+          <svg class="card-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <rect x="7" y="6" width="26" height="28" rx="1.5"></rect>
+            <path d="M7 13h26M12 9.5h.01M16 9.5h.01M12 19h16M12 24h10"></path>
+          </svg>
+        </div>
+        <dl>
+          <div><dt>Старт</dt><dd>990 лей</dd></div>
+          <div><dt>Одна страница</dt><dd>1490 лей</dd></div>
+          <div><dt>Срок</dt><dd>2–3 дня</dd></div>
+          <div><dt>Правки</dt><dd>2 круга</dd></div>
+          <div><dt>Оплата</dt><dd>50/50</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <nav class="contents" aria-label="Содержание">
+      <a href="#base">Сайты</a>
+      <a href="#menu">Меню</a>
+      <a href="#langs">Языки</a>
+      <a href="#modules">Дополнения</a>
+      <a href="#bundles">Наборы</a>
+      <a href="#extra">Разово</a>
+      <a href="#support">Поддержка</a>
+      <a href="#terms">Условия</a>
+      <a href="#estimate">Расчёт</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="section" id="base">
+      <div class="section-head">
+        <span class="num">01</span>
+        <div>
+          <h2>Обычные сайты</h2>
+          <p>Три готовых варианта для старта. Цена включает оформление, сборку, текст и запуск.</p>
+        </div>
+      </div>
+
+      <div class="lines">
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Сайт-визитка</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">990 <small>лей · 2–3 дня</small></span>
+          </div>
+          <ul class="ticks">
+            <li>одна страница</li>
+            <li>до пяти разделов</li>
+            <li>удобно на телефоне</li>
+            <li>тексты</li>
+            <li>настройка для поиска в Google</li>
+            <li>запуск на бесплатном адресе</li>
+            <li>2 круга правок</li>
+          </ul>
+        </div>
+
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Сайт на одну страницу</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">1490 <small>лей · 3–5 дней</small></span>
+          </div>
+          <ul class="ticks">
+            <li>до восьми разделов</li>
+            <li>цены или услуги</li>
+            <li>отзывы</li>
+            <li>форма заявки (не отправляет)</li>
+            <li>меню до 15 позиций</li>
+            <li>настройка для поиска в Google</li>
+            <li>2 круга правок</li>
+          </ul>
+        </div>
+
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Визитка + карточка в Google</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">1900 <small>лей · 4–5 дней + проверка</small></span>
+          </div>
+          <ul class="ticks">
+            <li>всё из визитки</li>
+            <li>карточка компании в Google</li>
+            <li>часы и адрес</li>
+            <li>фото и описание</li>
+            <li>ссылка на отзывы</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">Не входит: логотип, фотосъёмка, свой адрес сайта (по себестоимости), реклама, сложные формы, онлайн-оплата.</p>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <span class="num">02</span>
+        <div>
+          <h2>Меню и тексты</h2>
+          <p>Меню — это разделы, названия блюд, цены и фото. Чем больше позиций, тем больше работы; переводы считаются отдельно.</p>
+        </div>
+      </div>
+
+      <div class="lines">
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Меню до 15 позиций</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">включено</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Меню 16–50 позиций</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">+500 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Меню 51–100 позиций</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">+900 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Меню свыше 100 позиций</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">+20 лей / позиция</span>
+          </div>
+          <p class="line-desc">Сверх первых ста позиций.</p>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Перенос меню из PDF, фото или Glovo</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">+300–500 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Подготовка фото</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">до 20 включено · 40 лей / фото</span>
+          </div>
+          <p class="line-desc">Обрежу, сожму и приведу к одному размеру.</p>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Описание блюда, если вы его не дали</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">15 лей / позиция</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="langs">
+      <div class="section-head">
+        <span class="num">03</span>
+        <div>
+          <h2>Дополнительные языки</h2>
+          <p>Каждый язык — это не только перевод, но и все поля в личном кабинете. Поэтому на сайте с кабинетом язык стоит дороже.</p>
+        </div>
+      </div>
+
+      <div class="lines">
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Тексты сайта, один язык, без кабинета</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">+650 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Тексты сайта и поля кабинета, один язык</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">+900 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Перевод меню до 50 позиций, один язык</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">+500 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Язык целиком с меню, без кабинета</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">1150 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Язык целиком с меню и кабинетом</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">1400 лей</span>
+          </div>
+        </div>
+        <div class="line">
+          <div class="line-top">
+            <span class="line-name">Проверка носителем языка</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="line-price">от 500 лей / язык</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">Перевод делает программа, вы проверяете. Если нужна проверка носителем — заказывайте отдельно.</p>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="section-head">
+        <span class="num">04</span>
+        <div>
+          <h2>Дополнения</h2>
+          <p>Три дополнения, которые помогают вести сайт самому. Можно брать по отдельности или вместе.</p>
+        </div>
+      </div>
+
+      <div class="modules">
+        <article class="module">
+          <div class="module-head">
+            <h3>Личный кабинет</h3>
+            <span class="tag">спеццена</span>
+          </div>
+          <div class="price-big">2 500 <span>лей</span></div>
+          <p class="price-sub">обычная цена — 3 500 лей</p>
+          <div>
+            <span class="list-label">Входит</span>
+            <ul class="ticks column">
+              <li>вход и пароль</li>
+              <li>загрузка фото</li>
+              <li>меню, тексты, контакты</li>
+              <li>сохранение</li>
+              <li>установка и запуск</li>
+              <li>ежедневная резервная копия</li>
+            </ul>
+          </div>
+          <div>
+            <span class="list-label">Не входит</span>
+            <ul class="dashes">
+              <li>акции и заказы</li>
+              <li>несколько пользователей</li>
+              <li>история изменений</li>
+              <li>просмотр до сохранения</li>
+            </ul>
+          </div>
+          <p class="note">Нужно размещение 200–250 лей/мес и поддержка.</p>
+        </article>
+
+        <article class="module">
+          <div class="module-head">
+            <h3>Акции</h3>
+            <span class="tag">3 типа</span>
+          </div>
+          <div class="price-big">1 250 <span>лей</span></div>
+          <p class="price-sub">на готовой основе</p>
+          <div>
+            <span class="list-label">Входит</span>
+            <ul class="ticks column">
+              <li>скидка на блюдо</li>
+              <li>скидка на раздел меню</li>
+              <li>набор по одной цене</li>
+              <li>даты и порядок показа</li>
+              <li>яркое объявление на сайте</li>
+            </ul>
+          </div>
+          <div>
+            <span class="list-label">Дополнительно</span>
+            <ul class="dashes">
+              <li>«2+1» — +500 лей</li>
+              <li>«подарок» — +500 лей</li>
+              <li>новая нестандартная акция — от 1500 лей</li>
+            </ul>
+          </div>
+          <p class="note">Нужен личный кабинет. Без корзины акция работает как объявление и зачёркнутая цена.</p>
+        </article>
+
+        <article class="module">
+          <div class="module-head">
+            <h3>Заказы</h3>
+            <span class="tag">Telegram</span>
+          </div>
+          <div class="price-big">2 500 <span>лей</span></div>
+          <p class="price-sub">обычная цена — 3 000 лей</p>
+          <div>
+            <span class="list-label">Входит</span>
+            <ul class="ticks column">
+              <li>корзина</li>
+              <li>доставка и самовывоз</li>
+              <li>форма заказа</li>
+              <li>заказ приходит в Telegram двум людям</li>
+              <li>список заказов</li>
+              <li>тестовый заказ и обучение</li>
+            </ul>
+          </div>
+          <div>
+            <span class="list-label">Не входит</span>
+            <ul class="dashes">
+              <li>онлайн-оплата</li>
+              <li>этапы заказа</li>
+              <li>предзаказ на время</li>
+              <li>учёт клиентов и права доступа</li>
+            </ul>
+          </div>
+          <p class="note">Нужен личный кабинет и поддержка. Заказ — это деньги клиента, поэтому проверяем всё заранее.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="bundles">
+      <div class="section-head">
+        <span class="num">05</span>
+        <div>
+          <h2>Готовые наборы</h2>
+          <p>Наборы для кафе. Рядом с ценой — сколько вышло бы по отдельности.</p>
+        </div>
+      </div>
+
+      <div class="bundles">
+        <article class="bundle">
+          <span class="bundle-tag">Старт</span>
+          <h3>Кафе-страница</h3>
+          <p class="bundle-desc">Сайт на одну страницу с меню, без личного кабинета. Цены и тексты меняет разработчик.</p>
+          <ul class="ticks column">
+            <li>сайт на одну страницу</li>
+            <li>меню до 50 позиций</li>
+            <li>русский и румынский</li>
+            <li>2 круга правок</li>
+          </ul>
+          <div class="bundle-price">
+            <strong>2 990</strong> <span>лей</span>
+            <small>вместо <s>3 140</s> · экономия 150</small>
+          </div>
+        </article>
+
+        <article class="bundle">
+          <span class="bundle-tag">С кабинетом</span>
+          <h3>Кафе с личным кабинетом</h3>
+          <p class="bundle-desc">Меню и тексты меняет сам владелец, без разработчика.</p>
+          <ul class="ticks column">
+            <li>всё из «Кафе-страницы»</li>
+            <li>личный кабинет</li>
+            <li>три языка</li>
+            <li>ежедневная резервная копия</li>
+          </ul>
+          <div class="bundle-price">
+            <strong>6 900</strong> <span>лей</span>
+            <small>вместо <s>7 290</s> · экономия 390</small>
+          </div>
+        </article>
+
+        <article class="bundle featured">
+          <span class="bundle-tag">Выгода 640</span>
+          <h3>Кафе под ключ</h3>
+          <p class="bundle-desc">Сайт, личный кабинет, акции и заказы в Telegram — всё сразу.</p>
+          <ul class="ticks column">
+            <li>всё из «Кафе с личным кабинетом»</li>
+            <li>акции, три типа</li>
+            <li>заказы в Telegram</li>
+            <li>тестовый заказ и обучение</li>
+          </ul>
+          <div class="bundle-price">
+            <strong>10 400</strong> <span>лей</span>
+            <small>вместо <s>11 040</s> · экономия 640</small>
+          </div>
+        </article>
+      </div>
+
+      <p class="note">Карточка в Google — +910 лей к любому набору. Поддержка для наборов с личным кабинетом — 600 лей/мес.</p>
+    </section>
+
+    <section class="section" id="extra">
+      <div class="section-head">
+        <span class="num">06</span>
+        <div>
+          <h2>Разовые услуги</h2>
+          <p>Отдельные работы, которые можно добавить к любому проекту.</p>
+        </div>
+      </div>
+
+      <div class="lines-grid">
+        <div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Карточка в Google отдельно</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">910 лей</span>
+            </div>
+            <p class="line-desc">600–700, если карточка уже подтверждена.</p>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Регистрация в поиске Google и Яндекса</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">400 лей</span>
+            </div>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Статистика посещений</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">300 лей</span>
+            </div>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">QR-коды: меню, отзывы, столы</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">300 лей</span>
+            </div>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Подключение формы</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">200 лей</span>
+            </div>
+            <p class="line-desc">Чтобы заявки приходили в Telegram или на почту.</p>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Обучение сверх 30 минут</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">200 лей / час</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Перенос сайта на ваш сервер</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">300 лей</span>
+            </div>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Правка текстов и фото после сдачи</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">100 лей</span>
+            </div>
+            <p class="line-desc">За пакет до 10 изменений.</p>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Срочность, срок −30%</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">+30% к цене</span>
+            </div>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Адрес сайта</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">по себестоимости</span>
+            </div>
+            <p class="line-desc">Например, vashkafe.md. Около 300 лей в год.</p>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Размещение простого сайта</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">бесплатно</span>
+            </div>
+            <p class="line-desc">Бесплатно.</p>
+          </div>
+          <div class="line">
+            <div class="line-top">
+              <span class="line-name">Размещение личного кабинета</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="line-price">200–250 лей / мес</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="section-head">
+        <span class="num">07</span>
+        <div>
+          <h2>Поддержка</h2>
+          <p>Поддержка — не «доплата сверху», а условие для сайта с кабинетом: размещение, резервные копии и обновления должен кто-то обслуживать.</p>
+        </div>
+      </div>
+
+      <div class="support">
+        <article class="support-card">
+          <span class="mono">Обычный сайт без кабинета</span>
+          <div class="price-big">300 <span>лей / мес</span></div>
+          <ul class="ticks column">
+            <li>следим за адресом сайта</li>
+            <li>следим, что сайт работает</li>
+            <li>защищённое соединение</li>
+            <li>обновляем сайт</li>
+          </ul>
+          <p class="note">Правки — 150 лей/час. Размещение простого сайта бесплатное.</p>
+        </article>
+
+        <article class="support-card">
+          <span class="mono">С личным кабинетом и заказами</span>
+          <div class="price-big">600 <span>лей / мес</span></div>
+          <ul class="ticks column">
+            <li>размещение 200–250 лей</li>
+            <li>ежедневные резервные копии с проверкой</li>
+            <li>следим, что сайт работает</li>
+            <li>защищённое соединение</li>
+            <li>1 час правок в месяц</li>
+          </ul>
+          <p class="note">Год вперёд — −10%.</p>
+        </article>
+      </div>
+
+      <p class="note">Если сайт не открывается — отвечаю за 4 часа, по остальному — за сутки. Не входит: новые возможности, загрузка текстов и фото, обработка фото.</p>
+    </section>
+
+    <section class="section" id="terms">
+      <div class="section-head">
+        <span class="num">08</span>
+        <div>
+          <h2>Условия работы</h2>
+          <p>Коротко о том, как устроена работа. Всё фиксируется в переписке до старта.</p>
+        </div>
+      </div>
+
+      <div class="terms">
+        <div class="term">
+          <h3>Сроки</h3>
+          <p>Визитка 2–3 дня, сайт на одну страницу 3–5. Личный кабинет +3–5 дней, акции +1–2, заказы +2–3, каждый язык +1. Кафе под ключ — 2–3 недели.</p>
+        </div>
+        <div class="term">
+          <h3>Оплата</h3>
+          <p>До 3000 лей — 50/50. Выше — 30% на старте, 40% после показа личного кабинета, 30% при запуске.</p>
+        </div>
+        <div class="term">
+          <h3>Правки</h3>
+          <p>Два круга в цене. Круг — один список замечаний. Новые возможности — 150–200 лей/час.</p>
+        </div>
+        <div class="term">
+          <h3>Гарантия</h3>
+          <p>14 дней на исправление ошибок. Дальше — поддержка или работа по часам.</p>
+        </div>
+        <div class="term">
+          <h3>Не входит</h3>
+          <p>Логотип, фотосъёмка, реклама, накрутка отзывов, онлайн-оплата, учёт клиентов, статьи, поддержка круглосуточно.</p>
+        </div>
+        <div class="term">
+          <h3>Данные и программа</h3>
+          <p>Тексты и данные — ваши, забрать можно в любой момент бесплатно. Программа личного кабинета остаётся у разработчика. Файлы простого сайта передаются вам.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estimate">
+      <div class="section-head">
+        <span class="num">09</span>
+        <div>
+          <h2>Пример расчёта</h2>
+          <p>Так выглядит расчёт для кафе в Бельцах: 60 позиций меню, три языка, личный кабинет, акции, заказы и карточка в Google.</p>
+        </div>
+      </div>
+
+      <div class="receipt" aria-label="Пример расчёта для кафе">
+        <div class="receipt-head">
+          <div>
+            <span class="mono">Расчёт № 01</span>
+            <h3>Кафе в Бельцах</h3>
+          </div>
+          <span class="receipt-date">08.12.2026</span>
+        </div>
+        <p class="receipt-sub">60 позиций · три языка · личный кабинет · акции · заказы · Google</p>
+        <div class="receipt-row"><span>Набор «Кафе под ключ»</span><span>10 400 лей</span></div>
+        <div class="receipt-row"><span>Карточка в Google</span><span>910 лей</span></div>
+        <div class="receipt-row total"><span>Итого за запуск</span><span>11 310 лей</span></div>
+        <div class="receipt-row"><span>Поддержка</span><span>600 лей / мес</span></div>
+        <div class="receipt-row"><span>Первый платёж, 30%</span><span>3 393 лей</span></div>
+        <p class="receipt-note">Срок — 2–3 недели. В цену входят два круга правок, тестовый заказ и обучение.</p>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="contact">
+      <div class="cta">
+        <div>
+          <span class="eyebrow">Связаться</span>
+          <h2>Первый шаг — одно сообщение.</h2>
+          <p>Напишите, чем занимаетесь, и пришлите ссылку на соцсети. Покажу, как будет выглядеть сайт, до оплаты.</p>
+        </div>
+        <!-- Замените контакты перед отправкой клиенту -->
+        <div class="contact-lines">
+          <a href="https://t.me/your_telegram">Telegram · @your_telegram</a>
+          <a href="https://instagram.com/your_studio">Instagram · @your_studio</a>
+          <span>Телефон · +373 60 000 000</span>
+          <span class="quiet">Отвечаю текстом. Звонки и встречи не нужны.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <span>МАСТЕРСКАЯ · сайты для бизнеса</span>
+      <span>Бельцы, Молдова · 2026</span>
+    </div>
+    <p class="foot-note">Цены специальные, для первых трёх клиентов. Обновлено 08.12.2026. Адрес сайта — по себестоимости, размещение простого сайта — бесплатно.</p>
+  </footer>
+
+</div>
+</body>
+</html>
