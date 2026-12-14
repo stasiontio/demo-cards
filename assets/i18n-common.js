@@ -20,7 +20,7 @@ window.I18N_DATA.common = [
   ["Связь", "Contact", "Contact"],
   ["Основная навигация", "Navigare principală", "Main navigation"],
   ["Как к вам обращаться", "Cum să vă adresăm", "What should we call you"],
-  ["Бельцы, Молдова", "Bălți, Moldova", "Bălți, Moldova"],
+  ["Молдова", "Moldova", "Moldova"],
   ["лей", "lei", "lei"],
   ["лей / мес", "lei / lună", "lei / month"],
   ["Отвечаю текстом. Звонки и встречи не нужны.", "Răspund în scris. Nu sunt necesare apeluri sau întâlniri.", "I reply in writing. No calls or meetings needed."],

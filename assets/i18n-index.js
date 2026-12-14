@@ -1,11 +1,11 @@
 /* Strings for index.html — the portfolio. */
 window.I18N_DATA = window.I18N_DATA || {};
 window.I18N_DATA.index = [
-  ["сайты для бизнеса · бельцы", "site-uri pentru afaceri · Bălți", "websites for business · Bălți"],
+  ["сайты для бизнеса", "site-uri pentru afaceri", "websites for business"],
   ["Примеры", "Exemple", "Examples"],
   ["Процесс", "Proces", "Process"],
   ["Вопросы", "Întrebări", "FAQ"],
-  ["Сайты для малого бизнеса · Бельцы", "Site-uri pentru afaceri mici · Bălți", "Websites for small business · Bălți"],
+  ["Сайты для малого бизнеса", "Site-uri pentru afaceri mici", "Websites for small business"],
   ["Сайт за три дня. Дизайн под ваш бизнес.", "Site în trei zile. Design pentru afacerea voastră.", "A website in three days. Design built around your business."],
   ["Три направления — афиша, журнал, галерея. Подбираю оформление под ваш бизнес, а не просто меняю цвета у одного шаблона. Внутри направления меняются порядок блоков, шрифты и палитра. Текст, сборка, версия для телефона и запуск — в одной цене.", "Trei direcții — afiș, revistă, galerie. Aleg stilul potrivit afacerii dumneavoastră, nu doar schimb culorile aceluiași șablon. În interiorul unei direcții se schimbă ordinea blocurilor, fonturile și paleta. Textul, asamblarea, versiunea pentru telefon și lansarea — la un singur preț.", "Three directions — poster, magazine, gallery. I choose the look for your business instead of just recolouring one template. Within a direction, block order, fonts and palette change. Copy, build, mobile version and launch — all in one price."],
   ["Смотреть примеры", "Vezi exemplele", "See examples"],
@@ -214,7 +214,7 @@ window.I18N_DATA.index = [
   ["Напишите — покажу первый вариант за день.", "Scrieți-mi — vă arăt prima variantă într-o zi.", "Message me — I'll show you a first version within a day."],
   ["В первом сообщении достаточно рассказать, чем занимаетесь, и дать ссылку на соцсети. Дальше задам пять вопросов и покажу, как будет выглядеть главная страница.", "În primul mesaj e suficient să spuneți ce faceți și să dați un link către rețelele sociale. Apoi vă pun cinci întrebări și vă arăt cum va arăta pagina principală.", "In your first message, just say what you do and share a link to your socials. Then I'll ask five questions and show you what the homepage will look like."],
   ["Отвечаю текстом. Звонки и встречи не нужны.", "Răspund în scris. Nu sunt necesare apeluri sau întâlniri.", "I reply in writing. No calls or meetings needed."],
-  ["Сайты для малого бизнеса в Бельцах. Три стиля: афиша, журнал, галерея.", "Site-uri pentru afaceri mici în Bălți. Trei stiluri: afiș, revistă, galerie.", "Websites for small business in Bălți. Three styles: poster, magazine, gallery."],
+  ["Сайты для малого бизнеса. Три стиля: афиша, журнал, галерея.", "Site-uri pentru afaceri mici. Trei stiluri: afiș, revistă, galerie.", "Websites for small business. Three styles: poster, magazine, gallery."],
   ["Что делаю", "Ce fac", "What I do"],
   ["Визитки", "Site-uri de prezentare", "Business card sites"],
   ["Сайты на одну страницу", "Site-uri pe o pagină", "One-page sites"],

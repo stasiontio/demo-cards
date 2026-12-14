@@ -1,9 +1,9 @@
 /* Strings for demo-salon.html — ФЛЁР beauty studio. */
 window.I18N_DATA = window.I18N_DATA || {};
 window.I18N_DATA.salon = [
-  ["ФЛЁР — студия красоты в Бельцах", "ФЛЁР — studio de frumusețe în Bălți", "ФЛЁР — beauty studio in Bălți"],
+  ["ФЛЁР — студия красоты", "ФЛЁР — studio de frumusețe", "ФЛЁР — beauty studio"],
   ["Студия красоты", "Studio de frumusețe", "Beauty studio"],
-  ["01 — 04 · Бельцы · Молдова", "01 — 04 · Bălți · Moldova", "01 — 04 · Bălți · Moldova"],
+  ["01 — 04 · Молдова", "01 — 04 · Moldova", "01 — 04 · Moldova"],
   ["Стрижки · окрашивание · уход", "Tunsori · vopsire · îngrijire", "Cuts · colour · care"],
   ["Красота", "Frumusețe", "Beauty"],
   ["без спешки.", "fără grabă.", "unhurried."],

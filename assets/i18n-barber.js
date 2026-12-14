@@ -1,8 +1,8 @@
 /* Strings for demo-barber.html — ТИСК barbershop. */
 window.I18N_DATA = window.I18N_DATA || {};
 window.I18N_DATA.barber = [
-  ["ТИСК — барбершоп в Бельцах", "ТИСК — barbershop în Bălți", "ТИСК — barbershop in Bălți"],
-  ["Барбершоп · Бельцы · с 2019", "Barbershop · Bălți · din 2019", "Barbershop · Bălți · since 2019"],
+  ["ТИСК — барбершоп", "ТИСК — barbershop", "ТИСК — barbershop"],
+  ["Барбершоп · с 2019", "Barbershop · din 2019", "Barbershop · since 2019"],
   ["Прайс", "Prețuri", "Price list"],
   ["Мастера", "Maeștri", "Barbers"],
   ["Отзывы", "Recenzii", "Reviews"],

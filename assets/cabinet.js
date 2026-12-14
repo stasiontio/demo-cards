@@ -121,9 +121,9 @@
     },
     {
       id: "hero.lede", label: "Главный экран · подзаголовок",
-      ru: "Готовим после заказа. Доставка по Бельцам — 45 минут.",
-      ro: "Gătim după comandă. Livrare în Bălți — 45 de minute.",
-      en: "We cook to order. Delivery in Bălți — 45 minutes."
+      ru: "Готовим после заказа. Доставка — 45 минут.",
+      ro: "Gătim după comandă. Livrare — 45 de minute.",
+      en: "We cook to order. Delivery — 45 minutes."
     },
     {
       id: "about.title", label: "О кафе · заголовок",
@@ -145,9 +145,9 @@
     },
     {
       id: "meta.description", label: "Метаданные · описание",
-      ru: "Суши, роллы, пицца и бургеры с доставкой по Бельцам.",
-      ro: "Sushi, rulouri, pizza și burgeri cu livrare în Bălți.",
-      en: "Sushi, rolls, pizza and burgers delivered in Bălți."
+      ru: "Суши, роллы, пицца и бургеры с доставкой.",
+      ro: "Sushi, rulouri, pizza și burgeri cu livrare.",
+      en: "Sushi, rolls, pizza and burgers delivered."
     },
     {
       id: "contacts.title", label: "Контакты · заголовок",
@@ -155,9 +155,9 @@
     },
     {
       id: "contacts.note", label: "Контакты · доставка",
-      ru: "Доставка по Бельцам. Самовывоз — ул. Пушкина, 8.",
-      ro: "Livrare în Bălți. Ridicare personală — str. Pușkin, 8.",
-      en: "Delivery in Bălți. Pickup — 8 Pushkin Street."
+      ru: "Доставка. Самовывоз — ул. Пушкина, 8.",
+      ro: "Livrare. Ridicare personală — str. Pușkin, 8.",
+      en: "Delivery. Pickup — 8 Pushkin Street."
     }
   ];
 
@@ -742,7 +742,7 @@
             <span class="page-art-tag">2+1</span>
           </div>
           <div class="page-hero-copy">
-            <span class="page-kicker">Доставка по Бельцам · 45 минут</span>
+            <span class="page-kicker">Доставка · 45 минут</span>
             ${line("hero.title", `<h2>${esc(findText("hero.title").ru)}</h2>`)}
             ${line("hero.lede", `<p>${esc(findText("hero.lede").ru)}</p>`)}
             <div class="page-hero-actions">

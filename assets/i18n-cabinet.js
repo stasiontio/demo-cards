@@ -205,7 +205,7 @@ window.I18N_DATA.cabinet = [
   ["Показать кабинет на вашем меню?", "Vreți să vedeți cabinetul pe meniul dumneavoastră?", "Want to see the dashboard with your menu?"],
   ["Напишите, чем занимаетесь, и пришлите текущее меню. Соберу пример кабинета и страницы под ваш бизнес — до оплаты.", "Scrieți ce faceți și trimiteți meniul actual. Voi pregăti un exemplu de cabinet și pagină pentru afacerea dumneavoastră — înainte de plată.", "Write what you do and send your current menu. I'll build a sample dashboard and page for your business — before payment."],
   ["МАСТЕРСКАЯ · личный кабинет", "ATELIER · cabinet personal", "WORKSHOP · owner dashboard"],
-  ["Бельцы, Молдова · 2026", "Bălți, Moldova · 2026", "Bălți, Moldova · 2026"],
+  ["Молдова · 2026", "Moldova · 2026", "Moldova · 2026"],
   ["Телефон · +373 79 033 565", "Telefon · +373 79 033 565", "Phone · +373 79 033 565"],
   ["Данные не отправляются и не сохраняются на сервере.", "Datele nu sunt trimise și nu sunt salvate pe server.", "Data is not sent or stored on a server."],
   ["Вернуться на главную →", "Înapoi la pagina principală →", "Back to home →"],

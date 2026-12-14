@@ -1,8 +1,8 @@
 /* Strings for demo-cafe.html — ПОЛДЕНЬ coffee shop. */
 window.I18N_DATA = window.I18N_DATA || {};
 window.I18N_DATA.cafe = [
-  ["ПОЛДЕНЬ — кофейня в Бельцах", "ПОЛДЕНЬ — cafenea în Bălți", "ПОЛДЕНЬ — café in Bălți"],
-  ["Кофейня · Бельцы", "Cafenea · Bălți", "Café · Bălți"],
+  ["ПОЛДЕНЬ — кофейня", "ПОЛДЕНЬ — cafenea", "ПОЛДЕНЬ — café"],
+  ["Кофейня", "Cafenea", "Café"],
   ["Выпуск № 07 · декабрь 2026", "Numărul 07 · decembrie 2026", "Issue No. 07 · December 2026"],
   ["Ежедневно 8:00–21:00", "Zilnic 8:00–21:00", "Daily 8:00–21:00"],
   ["Кофе, завтраки и окно на площадь", "Cafea, mic dejun și o fereastră spre piață", "Coffee, breakfasts and a window onto the square"],
@@ -11,7 +11,7 @@ window.I18N_DATA.cafe = [
   ["Главное", "Principalul", "Top story"],
   ["Кофе, который не надо ждать.", "Cafea pe care nu trebuie să o aștepți.", "Coffee you don't have to wait for."],
   ["Завтраки весь день, зерно собственной обжарки и окно на площадь. Заходите на минуту — оставайтесь на час.", "Mic dejun toată ziua, cafea prăjită de noi și o fereastră spre piață. Intrați pentru un minut — rămâneți o oră.", "Breakfast all day, our own roasted beans and a window onto the square. Come in for a minute — stay for an hour."],
-  ["ул. Пушкина, 8 · Бельцы · ежедневно 8:00–21:00", "str. Pușkin, 8 · Bălți · zilnic 8:00–21:00", "8 Pushkin St. · Bălți · daily 8:00–21:00"],
+  ["ул. Пушкина, 8 · ежедневно 8:00–21:00", "str. Pușkin, 8 · zilnic 8:00–21:00", "8 Pushkin St. · daily 8:00–21:00"],
   ["Сегодня в меню", "Astăzi în meniu", "Today's menu"],
   ["Флэт уайт", "Flat white", "Flat white"],
   ["Сырники с инжиром", "Clătite cu brânză și smochine", "Cheese pancakes with figs"],
@@ -22,7 +22,6 @@ window.I18N_DATA.cafe = [
   ["Кофе", "Cafea", "Coffee"],
   ["Завтраки", "Mic dejun", "Breakfast"],
   ["Обжарка", "Prăjire", "Roasting"],
-  ["Бельцы", "Bălți", "Bălți"],
   ["Декабрь 2026", "Decembrie 2026", "December 2026"],
   ["01 / Меню", "01 / Meniu", "01 / Menu"],
   ["Что сегодня на столе", "Ce este astăzi pe masă", "What's on the table today"],
