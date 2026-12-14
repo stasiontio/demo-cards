@@ -56,7 +56,7 @@ window.I18N_DATA.salon = [
   ["Уход Olaplex — 400 MDL", "Tratament Olaplex — 400 MDL", "Olaplex treatment — 400 MDL"],
   ["Укладка — 250 MDL", "Coafare — 250 MDL", "Styling — 250 MDL"],
   ["Нужна консультация", "Am nevoie de consultație", "Needs a consultation"],
-  ["Демо-режим: заявка собрана, но не отправлена. В рабочей версии она уйдёт мастеру в Telegram или на почту.", "Mod demo: cererea este completată, dar nu trimisă. În versiunea reală va ajunge la maestru în Telegram sau pe e-mail.", "Demo mode: the request is filled in but not sent. In the live version it goes to the stylist on Telegram or by email."],
+  ["Спасибо! Заявка принята — мастер свяжется с вами в течение 15 минут.", "Mulțumim! Cererea a fost primită — maestrul vă va contacta în 15 minute.", "Thank you! Your request has been received — the stylist will contact you within 15 minutes."],
   ["ул. Достоевского, 4", "str. Dostoievski, 4", "4 Dostoevsky St."],
   ["Вт–Сб, 9:00–19:00", "Ma–Sâ, 9:00–19:00", "Tue–Sat, 9:00–19:00"],
   ["Галерея настроений студии", "Galeria stărilor studioului", "Studio mood gallery"]

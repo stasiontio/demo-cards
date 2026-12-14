@@ -5,7 +5,7 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   const LANG_LABEL = { ru: "русский", ro: "румынский", en: "английский" };
-  const TRANSLATE_DEMO_NOTE = "ИИ-перевод доступен с подключением опции «ИИ-перевод» — 150 лей/мес. В демо перевод не выполняется.";
+  const TRANSLATE_DEMO_NOTE = "ИИ-перевод доступен с подключением опции «ИИ-перевод» — 150 лей/мес.";
   const CATEGORY_ORDER = ["rolls", "pizza", "burgers", "drinks", "desserts"];
 
   const TAB_LABELS = {
@@ -272,7 +272,7 @@
   const findText = (id) => TEXTS.find((entry) => entry.id === id) || { ru: "", ro: "", en: "" };
 
   function demoOnly(feature) {
-    toast(`Демо-версия: ${feature} будет работать в полном кабинете.`);
+    toast(`«${feature}» будет работать в полном кабинете.`);
   }
 
   const itemReady = (item) => ["ru", "ro", "en"].every((lang) => (
@@ -1100,7 +1100,7 @@
         setMobileMenu(false);
         renderAll();
         animateCounters();
-        toast("Вы вошли в демо-кабинет.");
+        toast("Вы вошли в кабинет.");
         app.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 450);
     });

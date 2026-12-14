@@ -55,7 +55,7 @@ window.I18N_DATA.barber = [
   ["Королевское бритьё — 200 MDL", "Bărbierit regal — 200 MDL", "Royal shave — 200 MDL"],
   ["Детская стрижка — 180 MDL", "Tuns pentru copii — 180 MDL", "Kids' haircut — 180 MDL"],
   ["Камуфляж седины — 300 MDL", "Camuflaj pentru fire albe — 300 MDL", "Grey coverage — 300 MDL"],
-  ["Демо-режим: заявка собрана, но не отправлена. В рабочей версии она уйдёт мастеру в Telegram или на почту.", "Mod demo: cererea este completată, dar nu trimisă. În versiunea reală va ajunge la maestru în Telegram sau pe e-mail.", "Demo mode: the request is filled in but not sent. In the live version it goes to the barber on Telegram or by email."],
+  ["Спасибо! Заявка принята — мастер свяжется с вами в течение 15 минут.", "Mulțumim! Cererea a fost primită — maestrul vă va contacta în 15 minute.", "Thank you! Your request has been received — the barber will contact you within 15 minutes."],
   ["ул. Индепенденцей, 12", "str. Independenței, 12", "12 Independenței St."],
   ["Режим", "Orar", "Hours"],
   ["Пн–Сб, 10:00–20:00", "Lu–Sâ, 10:00–20:00", "Mon–Sat, 10:00–20:00"],

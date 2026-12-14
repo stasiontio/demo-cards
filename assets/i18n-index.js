@@ -1,7 +1,6 @@
 /* Strings for index.html — the portfolio. */
 window.I18N_DATA = window.I18N_DATA || {};
 window.I18N_DATA.index = [
-  ["Примеры работ. Контакты и названия вымышленные. Замените их перед отправкой клиенту.", "Exemple de lucru. Contactele și denumirile sunt fictive. Înlocuiți-le înainte de a trimite clientului.", "Work samples. Contacts and names are fictional. Replace them before sending to a client."],
   ["сайты для бизнеса · бельцы", "site-uri pentru afaceri · Bălți", "websites for business · Bălți"],
   ["Примеры", "Exemple", "Examples"],
   ["Процесс", "Proces", "Process"],
@@ -203,7 +202,7 @@ window.I18N_DATA.index = [
   ["Три направления — афиша, журнал и галерея — это отправные точки. Дальше собираем страницу под вас: другой порядок блоков, шрифты, палитра, фотографии и акценты. Можно смешать направления или принести свой референс. Готового шаблона, который выглядит у всех одинаково, здесь нет.", "Trei direcții — afiș, revistă și galerie — sunt puncte de plecare. Apoi construim pagina pentru dumneavoastră: altă ordine a blocurilor, fonturi, paletă, fotografii și accente. Puteți combina direcțiile sau aduce propria referință. Aici nu există un șablon gata făcut care arată la fel pentru toți.", "Three directions — poster, magazine and gallery — are starting points. Then we build the page around you: different block order, fonts, palette, photos and accents. You can mix directions or bring your own reference. There is no ready-made template that looks the same for everyone."],
   ["Что умеет личный кабинет?", "Ce poate face cabinetul personal?", "What can the owner dashboard do?"],
   ["Владелец сам меняет ассортимент, цены, фото, тексты, контакты и режим работы — без программиста. Вход по логину и паролю, изменения сразу появляются на сайте.", "Proprietarul modifică singur sortimentul, prețurile, fotografiile, textele, contactele și orarul — fără programator. Autentificare cu login și parolă, modificările apar imediat pe site.", "The owner edits the product range, prices, photos, copy, contacts and hours — no developer needed. Login with username and password; changes appear on the site immediately."],
-  ["Посмотреть демо личного кабинета →", "Vezi demo-ul cabinetului personal →", "See the dashboard demo →"],
+  ["Посмотреть личный кабинет →", "Vezi cabinetul personal →", "See the owner dashboard →"],
   ["Кто пишет текст?", "Cine scrie textul?", "Who writes the copy?"],
   ["Я. Вы даёте факты, услуги и цены, я собираю текст. Два круга правок входят в цену.", "Eu. Dumneavoastră dați faptele, serviciile și prețurile, eu scriu textul. Două runde de corectări sunt incluse în preț.", "I do. You provide the facts, services and prices; I write the copy. Two rounds of edits are included."],
   ["Нужен ли свой адрес сайта?", "Este nevoie de un domeniu propriu?", "Do I need my own domain?"],
@@ -221,8 +220,18 @@ window.I18N_DATA.index = [
   ["Сайты на одну страницу", "Site-uri pe o pagină", "One-page sites"],
   ["Сайты для бизнеса", "Site-uri pentru afaceri", "Business websites"],
   ["Цены →", "Prețuri →", "Prices →"],
-  ["Это примеры. Названия и контакты вымышленные.", "Acestea sunt exemple. Denumirile și contactele sunt fictive.", "These are examples. Names and contacts are fictional."],
-  ["Сделано в Бельцах", "Făcut în Bălți", "Made in Bălți"],
+  ["Телефон или почта", "Telefon sau e-mail", "Phone or email"],
+  ["+373 или e-mail", "+373 sau e-mail", "+373 or e-mail"],
+  ["Чем занимаетесь", "Cu ce vă ocupați", "What do you do"],
+  ["Например, кофейня или барбершоп", "De exemplu, o cafenea sau un barbershop", "For example, a café or a barbershop"],
+  ["Ссылка на соцсети", "Link către rețele sociale", "Social media link"],
+  ["необязательно", "opțional", "optional"],
+  ["Instagram, Facebook или сайт", "Instagram, Facebook sau site", "Instagram, Facebook or website"],
+  ["Не заполняйте это поле", "Nu completați acest câmp", "Do not fill in this field"],
+  ["Отправляю…", "Trimit…", "Sending…"],
+  ["Спасибо! Заявка отправлена — я свяжусь с вами в течение дня.", "Mulțumim! Cererea a fost trimisă — vă voi contacta în cursul zilei.", "Thank you! Your request has been sent — I'll get back to you during the day."],
+  ["Не получилось отправить. Напишите на stasiontio@gmail.com или в Instagram @stasiontio.", "Nu s-a putut trimite. Scrieți-mi la stasiontio@gmail.com sau pe Instagram @stasiontio.", "Couldn't send. Message me at stasiontio@gmail.com or on Instagram @stasiontio."],
+  ["Форма ещё не подключена. Напишите на stasiontio@gmail.com или в Instagram @stasiontio.", "Formularul nu este încă conectat. Scrieți-mi la stasiontio@gmail.com sau pe Instagram @stasiontio.", "The form isn't connected yet. Message me at stasiontio@gmail.com or on Instagram @stasiontio."],
   ["Мастерская сайтов — на главную", "Atelierul de site-uri — spre pagina principală", "Website workshop — back to home"],
   ["Кратко о предложении", "Pe scurt despre ofertă", "Offer at a glance"]
 ];

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Личный кабинет — демо</title>
+<title>Личный кабинет</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Prata&family=Unbounded:wght@400;500;700;900&display=swap">
@@ -12,17 +12,13 @@
 </head>
 <body>
 
-<div class="demo-banner">
-  <div class="wrap">Демо кабинета. Войдите и меняйте данные — всё работает в браузере и никуда не отправляется.</div>
-</div>
-
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Мастерская сайтов — на главную">
       <strong>МАСТЕРСКАЯ</strong>
-      <span>личный кабинет · демо</span>
+      <span>личный кабинет</span>
     </a>
-    <nav class="nav" aria-label="Навигация по демо">
+    <nav class="nav" aria-label="Навигация">
       <a href="#cabinet">Кабинет</a>
       <a href="#how">Как работает</a>
       <a href="#translate">ИИ-перевод</a>
@@ -37,11 +33,11 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Личный кабинет · интерактивное демо</span>
+          <span class="eyebrow">Личный кабинет</span>
           <h1>Сайт меняется без программиста.</h1>
           <p class="hero-lede">Меню, цены, фото, тексты, акции и заказы — в одном кабинете. Внутри можно войти, изменить позицию, перевести её на румынский и английский, опубликовать и вернуть прошлую версию. Сделано по логике реального проекта кабинета.</p>
           <div class="hero-actions">
-            <a class="btn" href="#cabinet">Войти в демо</a>
+            <a class="btn" href="#cabinet">Войти</a>
             <a class="btn btn-ghost" href="#inside">Что внутри</a>
           </div>
         </div>
@@ -72,8 +68,8 @@
       <div class="section-head">
         <span class="num">01 / кабинет</span>
         <div>
-          <h2>Живой демо-кабинет</h2>
-          <p>Слева — разделы кабинета, справа — рабочая панель. Попробуйте изменить цену, очистить перевод или опубликовать черновик: демо повторяет логику настоящего кабинета.</p>
+          <h2>Кабинет в действии</h2>
+          <p>Слева — разделы кабинета, справа — рабочая панель. Попробуйте изменить цену, очистить перевод или опубликовать черновик: всё работает так же, как в настоящем кабинете.</p>
         </div>
       </div>
 
@@ -95,14 +91,14 @@
           </div>
           <div class="field">
             <label for="login-password">Пароль</label>
-            <input id="login-password" name="password" type="password" value="demo1234" autocomplete="current-password">
+            <input id="login-password" name="password" type="password" value="owner1234" autocomplete="current-password">
           </div>
           <div class="field">
             <label for="login-totp">Код приложения <span class="optional">если включена 2FA</span></label>
             <input id="login-totp" name="totp" type="text" inputmode="numeric" maxlength="6" placeholder="6 цифр">
           </div>
-          <button class="btn" type="submit">Войти в демо →</button>
-          <p class="form-note">Это демо-доступ. В рабочем кабинете — свой логин, пароль и сервер с резервными копиями.</p>
+          <button class="btn" type="submit">Войти →</button>
+          <p class="form-note">Доступ выдаётся владельцу. Пароль можно сменить в настройках.</p>
         </form>
       </div>
 
@@ -111,7 +107,7 @@
           <div class="app-brand">
             <span class="app-logo">М</span>
             <div>
-              <strong>МАСТЕРСКАЯ <span class="app-demo">демо</span></strong>
+              <strong>МАСТЕРСКАЯ</strong>
               <small>кабинет владельца</small>
             </div>
           </div>
@@ -203,8 +199,8 @@
               </button>
             </div>
             <div class="app-side-note">
-              <span class="mono">Демо</span>
-              <p>Меню, тексты и публикация работают. ИИ-перевод — отдельная опция: в демо кнопка показывает условия подключения, сам перевод не выполняется.</p>
+              <span class="mono">Кабинет</span>
+              <p>Меню, тексты и публикация работают. ИИ-перевод — отдельная опция: кнопка показывает условия подключения.</p>
               <a href="index.html">На сайт →</a>
             </div>
           </aside>
@@ -219,7 +215,7 @@
                 </div>
               </div>
               <article class="card start-card">
-                <div class="card-head"><h3>С чего начать</h3><span class="badge info">демо за 3 шага</span></div>
+                <div class="card-head"><h3>С чего начать</h3><span class="badge info">3 шага</span></div>
                 <ol class="start-steps">
                   <li class="start-step">
                     <span class="mono">01</span>
@@ -359,7 +355,7 @@
                       <label>Описание<textarea id="item-desc-en" rows="3"></textarea></label>
                     </div>
                   </div>
-                  <p class="muted small">Названия блюд остаются на русском — так задумано. Состав и описание переводятся. ИИ-перевод доступен с подключением опции (150 лей/мес); в демо он не выполняется.</p>
+                  <p class="muted small">Названия блюд остаются на русском — так задумано. Состав и описание переводятся. ИИ-перевод доступен с подключением опции (150 лей/мес).</p>
                   <div class="row-actions">
                     <button class="btn" type="button" id="save-item">Сохранить</button>
                     <button class="btn ghost" type="button" id="translate-item">Перевести RU → RO/EN</button>
@@ -410,7 +406,7 @@
                   <button class="upload-zone" type="button" id="upload-zone">
                     <strong>Загрузить фото</strong>
                     <span>JPEG, PNG, WebP или HEIC до 15 МБ</span>
-                    <small>В демо файл остаётся в браузере</small>
+                    <small>Файл остаётся в браузере</small>
                   </button>
                   <div class="media-grid" id="media-grid"></div>
                 </div>
@@ -442,7 +438,7 @@
               </div>
               <div class="content-layout content-layout--page">
                 <article class="card text-page-card">
-                  <div class="card-head"><h3>Страница сайта</h3><span class="badge info">демо</span></div>
+                  <div class="card-head"><h3>Страница сайта</h3></div>
                   <div class="text-page" id="text-page"></div>
                 </article>
                 <article class="card text-list-card">
@@ -465,7 +461,7 @@
               </div>
               <article class="card">
                 <div class="form-grid">
-                  <div class="field"><label>Телефон</label><input id="contact-phone" type="tel" value="+373 79 903 033"></div>
+                  <div class="field"><label>Телефон</label><input id="contact-phone" type="tel" value="+373 79 999 999"></div>
                   <div class="field"><label>Адрес</label><input id="contact-address" type="text" value="ул. Пушкина, 8, Бельцы"></div>
                   <div class="field"><label>Часы</label><input id="contact-hours" type="text" value="Ежедневно 10:00–21:30"></div>
                   <div class="field"><label>Время доставки</label><input id="contact-delivery" type="text" value="45 минут по Бельцам"></div>
@@ -542,7 +538,7 @@
                   <div class="card-head"><h3>Резервная копия</h3></div>
                   <p>Файл с настройками, меню, акциями и текстами. Фотографии в копию не входят.</p>
                   <button class="btn ghost" type="button" id="backup-btn">Скачать копию</button>
-                  <p class="muted small">Демо-копия скачивается в браузере и никуда не отправляется.</p>
+                  <p class="muted small">Копия скачивается в браузере и никуда не отправляется.</p>
                 </article>
               </div>
             </section>
@@ -666,9 +662,9 @@
           <p>Напишите, чем занимаетесь, и пришлите текущее меню. Соберу пример кабинета и страницы под ваш бизнес — до оплаты.</p>
         </div>
         <div class="contact-lines">
-          <a href="https://t.me/your_telegram">Telegram · @your_telegram</a>
-          <a href="https://instagram.com/your_studio">Instagram · @your_studio</a>
-          <span>Телефон · +373 60 000 000</span>
+          <a href="https://instagram.com/stasiontio">Instagram · @stasiontio</a>
+          <a href="mailto:stasiontio@gmail.com">stasiontio@gmail.com</a>
+          <a href="tel:+37379033565">Телефон · +373 79 033 565</a>
           <span class="quiet">Отвечаю текстом. Звонки и встречи не нужны.</span>
         </div>
       </div>
@@ -679,10 +675,10 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer-row">
-      <span>МАСТЕРСКАЯ · демо личного кабинета</span>
+      <span>МАСТЕРСКАЯ · личный кабинет</span>
       <span>Бельцы, Молдова · 2026</span>
     </div>
-    <p class="foot-note">Демонстрация личного кабинета. Данные не отправляются и не сохраняются на сервере. <a href="index.html">Вернуться на главную →</a></p>
+    <p class="foot-note">Данные не отправляются и не сохраняются на сервере. <a href="index.html">Вернуться на главную →</a></p>
   </div>
 </footer>
 
@@ -725,7 +721,7 @@
           <label>Текст<textarea id="text-en" rows="5"></textarea></label>
         </div>
       </div>
-      <p class="muted small">Сохранение меняет страницу и проходит ту же проверку переводов, что и меню. ИИ-перевод доступен с подключением опции (150 лей/мес); в демо он не выполняется.</p>
+      <p class="muted small">Сохранение меняет страницу и проходит ту же проверку переводов, что и меню. ИИ-перевод доступен с подключением опции (150 лей/мес).</p>
     </div>
     <footer class="text-modal-foot">
       <button class="btn" type="button" id="save-text">Сохранить</button>
@@ -737,11 +733,11 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/cabinet.js?v=20261209-8" defer></script>
+<script src="assets/cabinet.js?v=20261214-9" defer></script>
 <script src="assets/motion.js?v=20261209-4" defer></script>
-<script src="assets/i18n-common.js?v=20261209-1" defer></script>
-<script src="assets/i18n-cabinet.js?v=20261209-3" defer></script>
-<script src="assets/i18n-cabinet-extra.js?v=20261209-3" defer></script>
-<script src="assets/i18n.js?v=20261209-3" defer></script>
+<script src="assets/i18n-common.js?v=20261214-1" defer></script>
+<script src="assets/i18n-cabinet.js?v=20261214-4" defer></script>
+<script src="assets/i18n-cabinet-extra.js?v=20261214-4" defer></script>
+<script src="assets/i18n.js?v=20261214-4" defer></script>
 </body>
 </html>

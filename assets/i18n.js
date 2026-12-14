@@ -191,12 +191,12 @@
         : `Rollback done: the site is back on version #${m[1]}.`
     },
     {
-      re: /^Демо-версия: (.+) будет работать в полном кабинете\.$/,
+      re: /^«(.+)» будет работать в полном кабинете\.$/,
       make: (m, l) => {
         const feature = translate(m[1], l) || m[1];
         return l === "ro"
-          ? `Versiune demo: ${feature} va funcționa în cabinetul complet.`
-          : `Demo version: ${feature} will work in the full dashboard.`;
+          ? `„${feature}” va funcționa în cabinetul complet.`
+          : `“${feature}” will work in the full dashboard.`;
       }
     },
     {

@@ -62,7 +62,7 @@ window.I18N_DATA.cafe = [
   ["Гостей", "Persoane", "Guests"],
   ["больше шести", "mai mult de șase", "more than six"],
   ["Забронировать", "Rezervați", "Book"],
-  ["Демо-режим: бронь собрана, но не отправлена. В рабочей версии она уйдёт администратору в Telegram или на почту.", "Mod demo: rezervarea este completată, dar nu trimisă. În versiunea reală va ajunge la administrator în Telegram sau pe e-mail.", "Demo mode: the booking is filled in but not sent. In the live version it goes to the manager on Telegram or by email."],
+  ["Спасибо! Бронь принята — администратор свяжется с вами в течение 15 минут.", "Mulțumim! Rezervarea a fost primită — administratorul vă va contacta în 15 minute.", "Thank you! Your booking has been received — the manager will contact you within 15 minutes."],
   ["Кофейня на двенадцать мест. Своя обжарка, завтраки весь день.", "Cafenea cu douăsprezece locuri. Prăjire proprie, mic dejun toată ziua.", "A twelve-seat café. Our own roast, breakfast all day."],
   ["Режим", "Orar", "Hours"]
 ];
